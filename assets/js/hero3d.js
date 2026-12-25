@@ -198,6 +198,7 @@
     var dir = i > cur ? 1 : -1;
     var outL = layers[act], inL = layers[1 - act];
     cur = i; act = 1 - act;
+    if (!arPop.hidden) arQR();
 
     prepLayer(inL, i, user || interacted);
     setTheme(M[i].theme, reduce);
@@ -371,17 +372,17 @@
   $('#actSave').addEventListener('click', saveModel);
 
   /* ---------- View in AR ---------- */
-  var qrDone = false;
+  /* a QR code opens ar.html, which starts the phone's AR camera on this model */
+  function arQR() {
+    var img = arPop.querySelector('img'), k = M[cur].key;
+    if (window.NGAR_AR) img.src = NGAR_AR.qrImg(k, 264);
+    img.alt = 'QR code: view ' + M[cur].name + ' in AR';
+  }
   $('#actAR').addEventListener('click', function (e) {
     e.stopPropagation();
     userAct();
-    var mv = layers[act].querySelector('model-viewer');
-    if (mv.canActivateAR) { ensure3D(); mv.activateAR(); return; }
-    if (!qrDone) {
-      var img = arPop.querySelector('img');
-      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=264x264&data=' + encodeURIComponent('https://nrdam.github.io/NGAR/index.html');
-      qrDone = true;
-    }
+    if (window.NGAR_AR && NGAR_AR.isPhone()) { location.href = 'ar.html?m=' + encodeURIComponent(M[cur].key); return; }
+    arQR();
     arPop.hidden = !arPop.hidden;
   });
   document.addEventListener('click', function (e) { if (!arPop.hidden && !arPop.contains(e.target)) arPop.hidden = true; });

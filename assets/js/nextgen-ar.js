@@ -53,26 +53,26 @@
         var popup = document.createElement("div");
         popup.className = "qr-popup";
         popup.style.cssText =
-          "position:absolute;bottom:100%;right:0;margin-bottom:10px;" +
+          "position:absolute;bottom:100%;right:0;margin-bottom:10px;width:max-content;" +
           "background:#fff;border:1px solid #e2e8f0;border-radius:12px;" +
           "padding:15px;box-shadow:0 15px 40px rgba(0,0,0,0.15);z-index:10;" +
           "text-align:center;min-width:180px;";
 
-        var qrUrl =
-          "https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=" +
-          encodeURIComponent(location.origin + location.pathname + (card.id ? "#" + card.id : ""));
+        var key = card.hasAttribute("data-model") ? card.id : "";
+        var qrUrl = (window.NGAR_AR && key && NGAR_AR.models[key])
+          ? NGAR_AR.qrImg(key, 320)
+          : "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=" +
+            encodeURIComponent(location.origin + location.pathname + (card.id ? "#" + card.id : ""));
 
         popup.innerHTML =
           '<img src="' +
           qrUrl +
-          '" alt="QR" style="width:120px;height:120px;border-radius:8px;margin-bottom:8px;">' +
-          "<p style='font-size:0.8rem;margin:0;color:#475569;'>Scan to view in AR</p>";
+          '" alt="QR code: view ' + productName.replace(/"/g, "") + ' in AR" style="width:160px;height:160px;border-radius:8px;margin-bottom:8px;">' +
+          "<p style='font-size:0.8rem;margin:0;color:#475569;max-width:170px;'>Scan with your phone camera to place it in your room</p>";
 
-        var viewer = card.querySelector(".product-viewer");
-        if (viewer) {
-          viewer.style.position = "relative";
-          viewer.appendChild(popup);
-        }
+        var host = btn.closest(".product-actions") || card.querySelector(".product-viewer") || card;
+        host.style.position = "relative";
+        host.appendChild(popup);
 
         // Close on outside click
         setTimeout(function () {

@@ -49,7 +49,7 @@
 
   /* ---------- theme: glide from the last page's colours ---------- */
   if (!isHome) {
-    var target = THEMES[PAGES[page]] || THEMES.Glacier;
+    var target = THEMES[root.getAttribute('data-theme')] || THEMES[PAGES[page]] || THEMES.Glacier;
     var prev = null;
     try { prev = JSON.parse(sessionStorage.getItem(STORE) || 'null'); } catch (e) { /* storage blocked */ }
     if (prev && prev.length === KEYS.length && !reduce && prev.join() !== target.join()) {

@@ -28,6 +28,9 @@
     var ar = card.querySelector('.btn-ar');
     if (ar) ar.addEventListener('click', function (e) {
       e.preventDefault();
+      if (window.NGAR_AR && NGAR_AR.isPhone() && NGAR_AR.models[card.id]) {
+        location.href = '../ar.html?m=' + encodeURIComponent(card.id); return;
+      }
       var mv = load(card);
       if (mv && mv.canActivateAR) { mv.activateAR(); return; }
       var qr = card.querySelector('.btn-qr');

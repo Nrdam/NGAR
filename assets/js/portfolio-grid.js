@@ -22,6 +22,8 @@
     featuredViewer.setAttribute("alt", model.name);
     featuredName.textContent = model.name;
     featuredDesc.textContent = model.description;
+    var qr = document.getElementById("featured-qr");
+    if (qr && model.key && window.NGAR_AR) { qr.src = NGAR_AR.qrImg(model.key, 240); qr.alt = "QR code: view " + model.name + " in AR"; }
 
     // Update active card highlight
     var cards = grid.querySelectorAll(".portfolio-card-item");

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View in AR — NextGenAR</title>
+  <meta name="description" content="Open a NextGenAR 3D model in augmented reality with your phone camera.">
+  <meta name="robots" content="noindex">
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/ngar-theme.css" rel="stylesheet">
+  <style>
+    body { margin: 0; min-height: 100svh; font-family: var(--default-font); color: var(--ink); display: grid; }
+    .arx { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 22px 36px; text-align: center; min-height: 100svh; box-sizing: border-box; }
+    .brand { position: absolute; top: 20px; left: 50%; translate: -50% 0; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+    .stage { position: relative; width: min(78vw, 360px); aspect-ratio: 1; display: grid; place-items: center; margin-top: 30px; }
+    .stage a, .stage img.poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .stage .floor { position: absolute; left: 12%; right: 12%; bottom: 4%; height: 26px; border-radius: 50%; filter: blur(4px); z-index: -1;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--sh) 26%, transparent), transparent); }
+    .stage img.poster { animation: bob 4.2s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-8px); } }
+    h1 { margin: 6px 0 0; font-size: clamp(40px, 12vw, 72px); font-weight: 900; letter-spacing: -0.05em; line-height: .95; color: #fff;
+      text-shadow: 0 6px 30px color-mix(in srgb, var(--sh) 16%, transparent); }
+    .msg { margin: 0; color: var(--sub); font-size: 16px; max-width: 340px; min-height: 1.4em; }
+    .acts { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 10px; }
+    .go { display: inline-flex; align-items: center; gap: 12px; padding: 10px 26px 10px 10px; border-radius: 999px; text-decoration: none;
+      background: var(--esp); color: #fff; font-weight: 800; font-size: 17px; box-shadow: 0 4px 0 color-mix(in srgb, var(--tip) 65%, transparent);
+      transition: transform .4s var(--spring); }
+    .go:active { transform: translateY(2px) scale(.98); }
+    .go .k { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--keyInk); font-size: 20px; }
+    .ghost { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .desk { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; border-radius: 26px; padding: 22px 24px; box-shadow: var(--card-shadow); max-width: 340px; }
+    .desk img { width: 200px; height: 200px; }
+    .desk p { margin: 0; color: var(--sub); }
+    [hidden] { display: none !important; }
+    .spin { display: inline-block; animation: ngspin 1s linear infinite; }
+  </style>
+  <script src="assets/js/ar-models.js"></script>
+  <script>
+    /* pick the theme before anything paints: food = Ember, furniture = Sandstone */
+    (function () {
+      var k = new URLSearchParams(location.search).get('m'), m = window.NGAR_AR.models[k];
+      document.documentElement.setAttribute('data-theme', m && /food/.test(m.page) ? 'Ember' : 'Sandstone');
+    })();
+  </script>
+</head>
+<body>
+  <main class="arx">
+    <a class="brand" href="index.html"><i class="bi bi-boxes"></i> NextGenAR</a>
+    <div class="stage" id="stage"><i class="floor"></i></div>
+    <h1 id="name"></h1>
+    <p class="msg" id="msg"></p>
+    <div class="acts">
+      <a class="go" id="go" href="#" hidden><span class="k"><i class="bi bi-badge-ar"></i></span><span id="goTxt"></span></a>
+      <div class="desk" id="desk" hidden><img id="qr" alt=""><p id="deskTxt"></p></div>
+      <a class="ghost" id="view3d" href="index.html"></a>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    var T = {
+      en: { opening: 'Opening your camera…', tap: 'If the camera does not open, tap the button.', go: 'View in your space', view3d: 'View in 3D instead',
+            desk: 'Scan this code with your phone camera to place the model in your space.', missing: 'This model was not found.', browse: 'See all industries' },
+      fr: { opening: 'Ouverture de la caméra…', tap: 'Si la caméra ne s’ouvre pas, touchez le bouton.', go: 'Voir chez vous', view3d: 'Voir en 3D',
+            desk: 'Scannez ce code avec l’appareil photo de votre téléphone pour placer le modèle chez vous.', missing: 'Modèle introuvable.', browse: 'Voir tous les secteurs' },
+      ar: { opening: 'جارٍ فتح الكاميرا…', tap: 'إذا لم تُفتح الكاميرا، انقر على الزر.', go: 'اعرضه في مساحتك', view3d: 'العرض ثلاثي الأبعاد',
+            desk: 'امسح هذا الرمز بكاميرا هاتفك لوضع النموذج في مساحتك.', missing: 'لم يتم العثور على هذا النموذج.', browse: 'عرض جميع القطاعات' }
+    };
+    var lang = (localStorage.getItem('nextgenar_lang') || navigator.language || 'en').slice(0, 2);
+    var t = T[lang] || T.en;
+    if (lang === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    else if (lang === 'fr') document.documentElement.lang = 'fr';
+
+    var AR = window.NGAR_AR, key = new URLSearchParams(location.search).get('m'), m = AR.models[key];
+    var $ = function (id) { return document.getElementById(id); };
+    var abs = function (u) { return new URL(u, location.href).href; };
+
+    if (!m) {
+      $('name').textContent = 'AR'; $('msg').textContent = t.missing;
+      $('view3d').textContent = t.browse; $('view3d').href = 'index.html#use-cases';
+      return;
+    }
+    document.title = m.name + ' — View in AR | NextGenAR';
+    $('name').textContent = m.name;
+    $('view3d').textContent = t.view3d;
+    $('view3d').href = m.page + '#' + key;
+    $('goTxt').textContent = t.go;
+
+    var ua = navigator.userAgent;
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+
+    var poster = new Image(); poster.className = 'poster'; poster.alt = m.name; poster.src = m.poster;
+    var url;
+    if (ios) {
+      /* AR Quick Look: an <a rel="ar"> whose only child is an image */
+      url = abs(m.usdz);
+      var a = document.createElement('a'); a.rel = 'ar'; a.href = url; a.appendChild(poster);
+      $('stage').appendChild(a);
+    } else {
+      $('stage').appendChild(poster);
+    }
+    if (android) {
+      var back = abs(m.page) + '#' + key;
+      url = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(abs(m.arGlb)) +
+        '&mode=ar_preferred&resizable=true&title=' + encodeURIComponent(m.name) + '&link=' + encodeURIComponent(back) +
+        '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;' +
+        'S.browser_fallback_url=' + encodeURIComponent(back) + ';end;';
+    }
+
+    if (url) {
+      $('go').href = url; $('go').hidden = false;
+      /* open the camera straight away, once; coming back to this page shows the button */
+      var flag = 'ngar-ar-' + key;
+      if (!sessionStorage.getItem(flag)) {
+        sessionStorage.setItem(flag, '1');
+        $('msg').innerHTML = '<i class="bi bi-arrow-repeat spin"></i> ' + t.opening;
+        setTimeout(function () { location.href = url; }, 350);
+        setTimeout(function () { $('msg').textContent = t.tap; }, 2500);
+      } else {
+        $('msg').textContent = t.tap;
+      }
+    } else {
+      /* computer: show the QR code to scan with a phone */
+      $('qr').src = AR.qrImg(key, 400); $('qr').alt = 'QR code — ' + m.name;
+      $('deskTxt').textContent = t.desk; $('desk').hidden = false;
+    }
+  })();
+  </script>
+  <script src="assets/js/ngar-theme.js"></script>
+</body>
+</html>
