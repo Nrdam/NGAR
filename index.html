@@ -100,6 +100,8 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/hero3d.css" rel="stylesheet">
+  <meta name="theme-color" content="#9AA8BD">
 
   <!-- model-viewer -->
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
@@ -158,97 +160,93 @@
 
   <main class="main">
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
-      <div class="hero-background">
-        <div class="hero-overlay"></div>
-      </div>
+    <!-- Hero: 3D model selector -->
+    <section id="hero3" class="pre" dir="ltr" aria-label="NextGenAR 3D portfolio">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="hexS" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" style="stroke:var(--hexS)" stroke-width="8" stroke-linejoin="round"/></symbol>
+      </svg>
+      <h1 class="sr">NextGenAR — Where Physical Meets Virtual: 3D and AR product experiences</h1>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row align-items-center g-5">
-          <!-- Left: Text Content -->
-          <div class="col-lg-6">
-            <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-              <span class="badge-ar mb-3"><i class="bi bi-stars"></i> <span data-i18n="hero.badge">No App Required — Just Scan &amp; View</span></span>
-              <h1><span data-i18n="hero.title_pre">Where Physical Meets</span> <span class="gradient-text" data-i18n="hero.title_highlight">Virtual</span></h1>
-              <p data-i18n="hero.desc">NextGenAR transforms your physical products into immersive 3D and Augmented Reality experiences. Customers scan a QR code or click a link — and instantly explore your products in 3D and AR, right from their browser.</p>
+      <div class="h3-in">
+        <!-- 1. brand block -->
+        <div class="acct tl px" data-d="8" style="--x:55;--y:24">
+          <div class="hexBox"><svg class="hx" aria-hidden="true"><use href="#hexS"/></svg><img class="avatar" alt="" draggable="false"></div>
+          <p class="lbl">Live 3D portfolio<span class="big">05 models</span></p>
+          <span class="tag">AR READY</span>
+        </div>
 
-              <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
-                <a href="contact.html" class="btn btn-primary" data-i18n="hero.btn_start">Get Started</a>
-                <a href="demo.html" class="btn btn-outline">
-                  <i class="bi bi-play-circle"></i>
-                  <span data-i18n="hero.btn_demo">View Portfolio</span>
-                </a>
+        <!-- 2. product panel -->
+        <div class="prod tr px" data-d="8" style="--x:1388;--y:26">
+          <p class="kicker">3D MODELS</p>
+          <div class="list">
+            <div class="prow head">
+              <div class="hexBox"><svg class="hx" aria-hidden="true"><use href="#hexS"/></svg><span class="mask"><span data-f="num">02</span></span></div>
+              <div>
+                <h2 class="name" aria-live="polite"><span class="mask"><span data-f="name">Chair N°07</span></span></h2>
+                <span class="sub">Furniture · <span class="mask"><span data-f="type">Office</span></span></span>
               </div>
             </div>
-          </div>
-
-          <!-- Right: 3D Model Slideshow -->
-          <div class="col-lg-6">
-            <div class="model-slideshow" data-aos="zoom-in" data-aos-delay="400">
-              <button class="slideshow-arrow slideshow-prev" aria-label="Previous model"><i class="bi bi-chevron-left"></i></button>
-              <div class="slideshow-stage">
-                <model-viewer
-                  id="showcase-viewer"
-                  src=""
-                  alt="3D model showcase"
-                  auto-rotate
-                  camera-controls
-                  ar
-                  shadow-intensity="1"
-                  camera-orbit="0deg 75deg 105deg"
-                  style="width:100%; height:450px;">
-                </model-viewer>
-                <div class="slideshow-info">
-                  <h3 class="slideshow-model-name"></h3>
-                  <p class="slideshow-model-desc"></p>
-                </div>
-              </div>
-              <button class="slideshow-arrow slideshow-next" aria-label="Next model"><i class="bi bi-chevron-right"></i></button>
+            <div class="prow feat">
+              <div class="hexBox"><svg class="hx" aria-hidden="true"><use href="#hexS"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8.5l3 1.7v3.6L12 15.5l-3-1.7v-3.6z"/><path d="M9 10.2l3 1.7 3-1.7M12 11.9v3.6"/></svg></div>
+              <div><span class="t">No app needed</span><span class="sub">WebAR</span></div>
             </div>
-            <div class="slideshow-dots" id="slideshow-dots"></div>
-            <div class="text-center pb-3 mt-2">
-              <small class="text-muted"><i class="bi bi-hand-index"></i> <span data-i18n="hero.hint">Drag to rotate · Tap AR to view in your space</span></small>
+            <div class="prow feat">
+              <div class="hexBox"><svg class="hx" aria-hidden="true"><use href="#hexS"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h7v7H3zm2 2v3h3V5zM14 3h7v7h-7zm2 2v3h3V5zM3 14h7v7H3zm2 2v3h3v-3zM14 14h3v3h-3zM18 14h3v2h-3zM14 18h2v3h-2zM17 17h4v4h-4z"/></svg></div>
+              <div><span class="t">QR code access</span><span class="sub">Scan</span></div>
+            </div>
+            <div class="prow feat">
+              <div class="hexBox"><svg class="hx" aria-hidden="true"><use href="#hexS"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+              <div><span class="t">360° viewer</span><span class="sub">Rotate · zoom</span></div>
             </div>
           </div>
         </div>
 
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
-              <div class="stat-item">
-                <div class="stat-icon">
-                  <i class="bi bi-box-seam"></i>
-                </div>
-                <h3><span data-purecounter-start="0" data-purecounter-end="500" data-purecounter-duration="1" class="purecounter"></span>+</h3>
-                <p data-i18n="hero.stat1">3D Products Created</p>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon">
-                  <i class="bi bi-phone"></i>
-                </div>
-                <h3><span data-purecounter-start="0" data-purecounter-end="50" data-purecounter-duration="1" class="purecounter"></span>K+</h3>
-                <p data-i18n="hero.stat2">AR Views</p>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon">
-                  <i class="bi bi-qr-code"></i>
-                </div>
-                <h3><span data-purecounter-start="0" data-purecounter-end="1200" data-purecounter-duration="1" class="purecounter"></span>+</h3>
-                <p data-i18n="hero.stat3">QR Scans Monthly</p>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon">
-                  <i class="bi bi-building-check"></i>
-                </div>
-                <h3><span data-purecounter-start="0" data-purecounter-end="40" data-purecounter-duration="1" class="purecounter"></span>+</h3>
-                <p data-i18n="hero.stat4">Active Clients</p>
-              </div>
-            </div>
+        <!-- 3–5. giant name, shadow, 3D model -->
+        <div class="heroBox">
+          <div class="giant c px" data-d="14" style="--x:700;--y:330" aria-hidden="true"></div>
+          <div class="floor c" style="--x:700;--y:528"><i></i></div>
+          <div class="shoeWrap c" style="--x:700;--y:318">
+            <div class="shoeIntro"><div class="shoeFloat">
+              <div class="shoe"><model-viewer camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" field-of-view="26deg" min-field-of-view="26deg" max-field-of-view="26deg" shadow-intensity="0" exposure="1.05" rotation-per-second="14deg" auto-rotate-delay="2500" ar ar-modes="webxr scene-viewer quick-look" reveal="auto" loading="eager"></model-viewer></div>
+              <div class="shoe"><model-viewer camera-controls disable-zoom disable-pan interaction-prompt="none" touch-action="pan-y" field-of-view="26deg" min-field-of-view="26deg" max-field-of-view="26deg" shadow-intensity="0" exposure="1.05" rotation-per-second="14deg" auto-rotate-delay="2500" ar ar-modes="webxr scene-viewer quick-look" reveal="auto" loading="eager"></model-viewer></div>
+            </div></div>
           </div>
         </div>
+
+        <!-- 6. selector -->
+        <div class="sel c px" data-d="5" style="--x:720;--y:604">
+          <button class="arrow prev" type="button" aria-label="Previous model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="rail"><div class="track">
+            <div class="pill" aria-hidden="true"><span class="glyph"></span><span class="plbl">Select</span></div>
+          </div></div>
+          <button class="arrow next" type="button" aria-label="Next model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+
+        <!-- 7. description -->
+        <p class="desc bl px" data-d="6" style="--x:56;--y:750">Drag to turn the model, use the arrows to browse.<br>Scan once, see it in your room. No app.</p>
+
+        <!-- 8. collection progress -->
+        <div class="ship bc px" data-d="6" style="--x:513;--y:836">
+          <div class="cube hexBox"><svg class="hx" aria-hidden="true"><use href="#hexS"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z" style="fill:var(--esp)"/><path d="M3.5 7.4L12 12.3l8.5-4.9M12 12.3v9.2" fill="none" style="stroke:var(--gold)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div class="bar" role="img" aria-label="Position in the collection"><div class="fill"><span class="val">02 / <b>05</b></span></div></div>
+          <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>scan &amp; view</span>
+        </div>
+
+        <!-- 9. actions -->
+        <div class="actions">
+          <button class="act bl px" id="actAR" data-d="6" style="--x:56;--y:832" type="button" aria-haspopup="dialog">
+            <span class="key">X</span>View in AR
+            <span class="arPop" id="arPop" role="dialog" aria-label="View in AR" hidden><img alt="QR code to open NextGenAR on your phone">Scan with your phone to open the site and place the model in your room.</span>
+          </button>
+          <a class="act bc px" data-d="6" style="--x:1022;--y:832" href="demo.html"><span class="key">Y</span>Portfolio</a>
+          <button class="act br px" id="actSave" data-d="6" style="--x:1388;--y:832" type="button"><span class="key">B<span class="badge3" aria-live="polite"></span></span>Save model</button>
+        </div>
       </div>
-    </section><!-- /Hero Section -->
+    </section><!-- /Hero: 3D model selector -->
 
     <!-- How It Works Section -->
     <section id="how-it-works" class="how-it-works section light-background">
@@ -690,7 +688,6 @@
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
-  <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -705,10 +702,10 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
   <script src="assets/js/nextgen-ar.js"></script>
-  <script src="assets/js/models-data.js"></script>
-  <script src="assets/js/model-slideshow.js"></script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/hero3d.js"></script>
 
 </body>
 
 </html>
+
