@@ -25,7 +25,8 @@
   var PAGES = {
     'about': 'Lavender', 'services': 'Aqua', 'service-details': 'Glacier', 'demo': 'Ember',
     'portfolio-details': 'Sandstone', 'contact': 'Coral', 'starter-page': 'Glacier',
-    'atlas-furniture': 'Olive', 'auto-showroom': 'Panda', 'luxury-home': 'Burgundy', 'modern-decor': 'Rose'
+    'food-beverage': 'Ember', 'jewelry-watches': 'Lavender', 'furniture-decor': 'Sandstone', 'fashion-accessories': 'Rose',
+    'automotive': 'Panda', 'retail-ecommerce': 'Aqua', 'art-collectibles': 'Burgundy', 'real-estate': 'Olive'
   };
   var STORE = 'ngar-theme-v1';
 

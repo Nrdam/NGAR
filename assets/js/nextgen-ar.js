@@ -60,7 +60,7 @@
 
         var qrUrl =
           "https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=" +
-          encodeURIComponent("https://nextgenar.com/view?product=" + encodeURIComponent(productName));
+          encodeURIComponent(location.origin + location.pathname + (card.id ? "#" + card.id : ""));
 
         popup.innerHTML =
           '<img src="' +
@@ -110,13 +110,9 @@
         // Filter products
         products.forEach(function (product) {
           var category = product.getAttribute("data-category") || "";
-          var wrapper = product.closest('[class*="col-lg"], [class*="col-md"]');
-
           if (filter === "all" || category === filter) {
-            if (wrapper) wrapper.style.display = "";
             product.style.display = "";
           } else {
-            if (wrapper) wrapper.style.display = "none";
             product.style.display = "none";
           }
         });

@@ -40,26 +40,46 @@
     <priority>0.6</priority>
   </url>
 
-  <!-- Client Pages -->
+  <!-- Industry Pages -->
   <url>
-    <loc>https://yourdomain.com/clients/atlas-furniture.html</loc>
+    <loc>https://yourdomain.com/industries/food-beverage.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://yourdomain.com/clients/auto-showroom.html</loc>
+    <loc>https://yourdomain.com/industries/jewelry-watches.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://yourdomain.com/clients/luxury-home.html</loc>
+    <loc>https://yourdomain.com/industries/furniture-decor.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://yourdomain.com/clients/modern-decor.html</loc>
+    <loc>https://yourdomain.com/industries/fashion-accessories.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://yourdomain.com/industries/automotive.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://yourdomain.com/industries/retail-ecommerce.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://yourdomain.com/industries/art-collectibles.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://yourdomain.com/industries/real-estate.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
 
 </urlset>
