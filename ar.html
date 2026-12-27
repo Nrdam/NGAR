@@ -36,6 +36,7 @@
     .desk p { margin: 0; color: var(--sub); }
     .stage.is-3d { width: min(92vw, 560px); }
     .stage model-viewer { width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
+    .stage model-viewer::part(default-progress-bar) { display: none; }
     [hidden] { display: none !important; }
     .spin { display: inline-block; animation: ngspin 1s linear infinite; }
   </style>
