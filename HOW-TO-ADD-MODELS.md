@@ -4,14 +4,14 @@ Each industry has its own folder at the root of this repository (Nrdam/NGAR):
 
 | Folder | Page on the website |
 |---|---|
-| `Food & Beverage` | https://nrdam.github.io/NGAR/industries/food-beverage.html |
-| `Jewelry & Watches` | https://nrdam.github.io/NGAR/industries/jewelry-watches.html |
-| `Furniture & Decor` | https://nrdam.github.io/NGAR/industries/furniture-decor.html |
-| `Fashion & Accessories` | https://nrdam.github.io/NGAR/industries/fashion-accessories.html |
-| `Automotive` | https://nrdam.github.io/NGAR/industries/automotive.html |
-| `Retail & E-Commerce` | https://nrdam.github.io/NGAR/industries/retail-ecommerce.html |
-| `Art & Collectibles` | https://nrdam.github.io/NGAR/industries/art-collectibles.html |
-| `Real Estate` | https://nrdam.github.io/NGAR/industries/real-estate.html |
+| `Food & Beverage` | https://ngar.vercel.app/industries/food-beverage.html |
+| `Jewelry & Watches` | https://ngar.vercel.app/industries/jewelry-watches.html |
+| `Furniture & Decor` | https://ngar.vercel.app/industries/furniture-decor.html |
+| `Fashion & Accessories` | https://ngar.vercel.app/industries/fashion-accessories.html |
+| `Automotive` | https://ngar.vercel.app/industries/automotive.html |
+| `Retail & E-Commerce` | https://ngar.vercel.app/industries/retail-ecommerce.html |
+| `Art & Collectibles` | https://ngar.vercel.app/industries/art-collectibles.html |
+| `Real Estate` | https://ngar.vercel.app/industries/real-estate.html |
 
 ## 1. Upload the model
 

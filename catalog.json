@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-27T18:15:57.283Z",
-  "base": "https://nrdam.github.io/NGAR/",
+  "updated": "2026-12-27T18:34:40.407Z",
+  "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
       "name": "Food & Beverage",
@@ -151,16 +151,16 @@
           "file": "Fashion & Accessories/nike_snkr.glb",
           "hash": "77f32a24666eb879b603b4427a7b3ceef981049f",
           "size": null,
-          "scale": 1,
+          "poster": "ar-files/fashion-accessories/nike-snkr.webp",
+          "thumb": "ar-files/fashion-accessories/nike-snkr-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/nike-snkr.usdz",
+          "arGlb": "Fashion & Accessories/nike_snkr.glb",
           "dims": [
             0.099,
             0.121,
             0.265
           ],
-          "arGlb": "Fashion & Accessories/nike_snkr.glb",
-          "poster": "ar-files/fashion-accessories/nike-snkr.webp",
-          "thumb": "ar-files/fashion-accessories/nike-snkr-thumb.webp",
-          "usdz": "ar-files/fashion-accessories/nike-snkr.usdz"
+          "scale": 1
         }
       ]
     },

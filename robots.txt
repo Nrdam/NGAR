@@ -1,5 +1,5 @@
 # NextGenAR — robots.txt
-# https://yourdomain.com/robots.txt
+# https://ngar.vercel.app/robots.txt
 
 User-agent: *
 Allow: /
@@ -9,4 +9,4 @@ Disallow: /assets/vendor/
 Disallow: /starter-page.html
 
 # Sitemap
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://ngar.vercel.app/sitemap.xml

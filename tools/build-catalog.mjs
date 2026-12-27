@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'ar-files';                       // generated files (no leading "_": GitHub Pages would hide it)
-const BASE = 'https://nrdam.github.io/NGAR/';
+const BASE = 'https://ngar.vercel.app/';
 export const CATEGORIES = [
   ['food-beverage', 'Food & Beverage'], ['jewelry-watches', 'Jewelry & Watches'], ['furniture-decor', 'Furniture & Decor'],
   ['fashion-accessories', 'Fashion & Accessories'], ['automotive', 'Automotive'], ['retail-ecommerce', 'Retail & E-Commerce'],

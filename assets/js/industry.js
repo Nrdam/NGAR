@@ -84,7 +84,7 @@
   /* an industry page that had no models yet: swap the "in production" message for the model grid */
   function buildLayout() {
     var wip = document.querySelector('.ind-wip'); if (!wip) return null;
-    var url = 'https://nrdam.github.io/NGAR/industries/' + slug + '.html';
+    var url = 'https://ngar.vercel.app/industries/' + slug + '.html';
     var row = document.createElement('div'); row.className = 'row g-4 mt-2';
     row.innerHTML =
       '<div class="col-lg-3"><div class="client-sidebar mb-4"><h5 data-i18n="ind.categories">Categories</h5><ul class="filter-list"></ul></div>' +

@@ -5,7 +5,7 @@
    a still image to assets/img/posters/, then one line here. */
 (function () {
   /* glb = original model; arGlb / usdz = copies at real-world size for phone AR (Android / iPhone) */
-  var R = 'https://nrdam.github.io/NGAR/';
+  var R = 'https://ngar.vercel.app/';
   var F = R + 'Furniture%20%26%20Decor/';
   var FOOD = 'industries/food-beverage.html', FURN = 'industries/furniture-decor.html';
   function m(name, glb, page) { return { name: name, glb: glb, page: page }; }
@@ -27,10 +27,10 @@
     list[k].poster = 'assets/img/posters/' + k + '.webp';
   });
   window.NGAR_AR = {
-    LIVE: 'https://nrdam.github.io/NGAR/',
+    LIVE: 'https://ngar.vercel.app/',
     models: list,
     /* the address a QR code should hold: scanning it opens the phone's AR camera */
-    arUrl: function (key) { return 'https://nrdam.github.io/NGAR/ar.html?m=' + encodeURIComponent(key); },
+    arUrl: function (key) { return 'https://ngar.vercel.app/ar.html?m=' + encodeURIComponent(key); },
     qrImg: function (key, size) {
       return 'https://api.qrserver.com/v1/create-qr-code/?size=' + (size || 240) + 'x' + (size || 240) + '&margin=8&data=' + encodeURIComponent(this.arUrl(key));
     },
