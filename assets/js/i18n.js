@@ -785,6 +785,9 @@
     currentLang = lang;
   }
 
+  /* re-translate elements added after the page loaded (models from the catalog) */
+  window.NGAR_i18n = function () { applyTranslations(currentLang); };
+
   /**
    * Initialize language switcher.
    */

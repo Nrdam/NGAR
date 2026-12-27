@@ -38,6 +38,7 @@
     .spin { display: inline-block; animation: ngspin 1s linear infinite; }
   </style>
   <script src="assets/js/ar-models.js"></script>
+  <script src="assets/js/catalog.js"></script>
   <script>
     /* pick the theme before anything paints: food = Ember, furniture = Sandstone */
     (function () {
@@ -79,6 +80,7 @@
     var $ = function (id) { return document.getElementById(id); };
     var abs = function (u) { return new URL(u, location.href).href; };
 
+    function start(m) {
     if (!m) {
       $('name').textContent = 'AR'; $('msg').textContent = t.missing;
       $('view3d').textContent = t.browse; $('view3d').href = 'index.html#use-cases';
@@ -129,6 +131,14 @@
       $('qr').src = AR.qrImg(key, 400); $('qr').alt = 'QR code — ' + m.name;
       $('deskTxt').textContent = t.desk; $('desk').hidden = false;
     }
+    }
+
+    /* models added later to the 3D-AR repository come from its catalog */
+    if (m || !window.NGAR_CATALOG) start(m);
+    else NGAR_CATALOG.find(key).then(function (f) {
+      var c = f && f.model, A = NGAR_CATALOG.abs;
+      start(c && { name: c.name, usdz: A(c.usdz), arGlb: A(c.arGlb), poster: A(c.poster), page: 'industries/' + f.slug + '.html' });
+    });
   })();
   </script>
   <script src="assets/js/ngar-theme.js"></script>

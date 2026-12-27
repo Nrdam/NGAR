@@ -35,93 +35,64 @@
    * toggle a small QR preview.
    */
   function initProductQRButtons() {
-    document.querySelectorAll(".product-card-ar .btn-qr").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-        var card = btn.closest(".product-card-ar");
-        var existing = card.querySelector(".qr-popup");
+    // one listener for the whole page, so cards added later (models from the catalog) work too
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".product-card-ar .btn-qr");
+      if (!btn) return;
+      e.preventDefault();
+      var card = btn.closest(".product-card-ar");
+      var existing = card.querySelector(".qr-popup");
+      if (existing) { existing.remove(); return; }
 
-        if (existing) {
-          existing.remove();
-          return;
-        }
+      var productName = card.querySelector("h4") ? card.querySelector("h4").textContent : "Product";
+      var popup = document.createElement("div");
+      popup.className = "qr-popup";
+      popup.style.cssText =
+        "position:absolute;bottom:100%;right:0;margin-bottom:10px;width:max-content;" +
+        "background:#fff;border:1px solid #e2e8f0;border-radius:12px;" +
+        "padding:15px;box-shadow:0 15px 40px rgba(0,0,0,0.15);z-index:10;" +
+        "text-align:center;min-width:180px;";
 
-        var productName = card.querySelector("h4")
-          ? card.querySelector("h4").textContent
-          : "Product";
+      var key = card.hasAttribute("data-model") ? card.id : "";
+      var qrUrl = (window.NGAR_AR && key)
+        ? NGAR_AR.qrImg(key, 320)
+        : "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=" +
+          encodeURIComponent(location.origin + location.pathname + (card.id ? "#" + card.id : ""));
+      popup.innerHTML =
+        '<img src="' + qrUrl + '" alt="QR code: view ' + productName.replace(/"/g, "") + ' in AR" style="width:160px;height:160px;border-radius:8px;margin-bottom:8px;">' +
+        "<p style='font-size:0.8rem;margin:0;color:#475569;max-width:170px;'>Scan with your phone camera to place it in your room</p>";
 
-        var popup = document.createElement("div");
-        popup.className = "qr-popup";
-        popup.style.cssText =
-          "position:absolute;bottom:100%;right:0;margin-bottom:10px;width:max-content;" +
-          "background:#fff;border:1px solid #e2e8f0;border-radius:12px;" +
-          "padding:15px;box-shadow:0 15px 40px rgba(0,0,0,0.15);z-index:10;" +
-          "text-align:center;min-width:180px;";
+      var host = btn.closest(".product-actions") || card.querySelector(".product-viewer") || card;
+      host.style.position = "relative";
+      host.appendChild(popup);
 
-        var key = card.hasAttribute("data-model") ? card.id : "";
-        var qrUrl = (window.NGAR_AR && key && NGAR_AR.models[key])
-          ? NGAR_AR.qrImg(key, 320)
-          : "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=" +
-            encodeURIComponent(location.origin + location.pathname + (card.id ? "#" + card.id : ""));
-
-        popup.innerHTML =
-          '<img src="' +
-          qrUrl +
-          '" alt="QR code: view ' + productName.replace(/"/g, "") + ' in AR" style="width:160px;height:160px;border-radius:8px;margin-bottom:8px;">' +
-          "<p style='font-size:0.8rem;margin:0;color:#475569;max-width:170px;'>Scan with your phone camera to place it in your room</p>";
-
-        var host = btn.closest(".product-actions") || card.querySelector(".product-viewer") || card;
-        host.style.position = "relative";
-        host.appendChild(popup);
-
-        // Close on outside click
-        setTimeout(function () {
-          document.addEventListener("click", function closeHandler(ev) {
-            if (!popup.contains(ev.target) && ev.target !== btn) {
-              popup.remove();
-              document.removeEventListener("click", closeHandler);
-            }
-          });
-        }, 100);
-      });
+      setTimeout(function () {
+        document.addEventListener("click", function closeHandler(ev) {
+          if (!popup.contains(ev.target) && !btn.contains(ev.target)) {
+            popup.remove();
+            document.removeEventListener("click", closeHandler);
+          }
+        });
+      }, 100);
     });
   }
 
   /**
    * Client dashboard sidebar filter.
-   * Filters product cards by category (data-category on cards).
+   * Filters product cards by category (data-category on cards); works for cards added later.
    */
   function initDashboardFilter() {
-    var filterItems = document.querySelectorAll(".client-sidebar .filter-list li");
-    var products = document.querySelectorAll(".product-grid .product-card-ar");
-
-    if (!filterItems.length || !products.length) return;
-
-    filterItems.forEach(function (item) {
-      item.addEventListener("click", function () {
-        var filter = item.getAttribute("data-filter") || "all";
-
-        // Update active state
-        filterItems.forEach(function (f) {
-          f.classList.remove("active");
-        });
-        item.classList.add("active");
-
-        // Filter products
-        products.forEach(function (product) {
-          var category = product.getAttribute("data-category") || "";
-          if (filter === "all" || category === filter) {
-            product.style.display = "";
-          } else {
-            product.style.display = "none";
-          }
-        });
-
-        // Re-init AOS if available
-        if (typeof AOS !== "undefined") {
-          AOS.refresh();
-        }
+    document.addEventListener("click", function (e) {
+      var item = e.target.closest(".client-sidebar .filter-list li");
+      if (!item) return;
+      var filter = item.getAttribute("data-filter") || "all";
+      item.parentNode.querySelectorAll("li").forEach(function (f) { f.classList.remove("active"); });
+      item.classList.add("active");
+      document.querySelectorAll(".product-grid .product-card-ar").forEach(function (product) {
+        var category = product.getAttribute("data-category") || "";
+        product.style.display = (filter === "all" || category === filter) ? "" : "none";
       });
+      if (typeof AOS !== "undefined") AOS.refresh();
     });
   }
 

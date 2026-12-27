@@ -15,11 +15,11 @@
     'gaming-chair': m('Gaming Chair', F + 'gaming_chair.glb', FURN),
     'luxury-couch': m('Luxury Couch', F + 'luxury_modern_couch_-_black.glb', FURN),
     'bed':          m('Realistic Bed', F + 'realistic_bed_3d_model.glb', FURN),
-    'burger':       m('Classic Burger', R + 'Burger/Burger.glb', FOOD),
-    'couscous':     m('Moroccan Couscous', R + 'Couscous/couscous.glb', FOOD),
-    'pizza':        m('Margherita Pizza', R + 'Pizza/Pizza.glb', FOOD),
-    'pizza-2':      m('Cheese Pizza', R + 'Pizza/pizza%202.glb', FOOD),
-    'dish':         m('Fries Bowl', R + 'dish.glb', FOOD)
+    'burger':       m('Classic Burger', R + 'Food%20%26%20Beverage/Burger.glb', FOOD),
+    'couscous':     m('Moroccan Couscous', R + 'Food%20%26%20Beverage/couscous.glb', FOOD),
+    'pizza':        m('Margherita Pizza', R + 'Food%20%26%20Beverage/Pizza.glb', FOOD),
+    'pizza-2':      m('Cheese Pizza', R + 'Food%20%26%20Beverage/pizza%202.glb', FOOD),
+    'dish':         m('Fries Bowl', R + 'Food%20%26%20Beverage/dish.glb', FOOD)
   };
   Object.keys(list).forEach(function (k) {
     list[k].key = k;
