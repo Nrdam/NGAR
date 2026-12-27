@@ -1,0 +1,10 @@
+{
+  "key": "couscous",
+  "name": "Moroccan Couscous",
+  "type": "Traditional",
+  "description": "Couscous with meat, chickpeas and vegetables on a traditional plate.",
+  "size": {
+    "max": 0.32
+  },
+  "builtIn": true
+}
