@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T17:58:14.780Z",
+  "updated": "2026-12-27T18:15:57.283Z",
   "base": "https://nrdam.github.io/NGAR/",
   "categories": {
     "food-beverage": {
@@ -142,7 +142,27 @@
     "fashion-accessories": {
       "name": "Fashion & Accessories",
       "folder": "Fashion & Accessories",
-      "models": []
+      "models": [
+        {
+          "key": "nike-snkr",
+          "name": "Nike Snkr",
+          "type": "Fashion & Accessories",
+          "description": "",
+          "file": "Fashion & Accessories/nike_snkr.glb",
+          "hash": "77f32a24666eb879b603b4427a7b3ceef981049f",
+          "size": null,
+          "scale": 1,
+          "dims": [
+            0.099,
+            0.121,
+            0.265
+          ],
+          "arGlb": "Fashion & Accessories/nike_snkr.glb",
+          "poster": "ar-files/fashion-accessories/nike-snkr.webp",
+          "thumb": "ar-files/fashion-accessories/nike-snkr-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/nike-snkr.usdz"
+        }
+      ]
     },
     "automotive": {
       "name": "Automotive",
