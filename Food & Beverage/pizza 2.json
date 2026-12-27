@@ -1,0 +1,10 @@
+{
+  "key": "pizza-2",
+  "name": "Cheese Pizza",
+  "type": "Pizza",
+  "description": "Golden crust and melted cheese, with a slice pulled away.",
+  "size": {
+    "width": 0.3
+  },
+  "builtIn": true
+}
