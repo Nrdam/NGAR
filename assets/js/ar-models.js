@@ -29,8 +29,8 @@
   window.NGAR_AR = {
     LIVE: 'https://ngar.vercel.app/',
     models: list,
-    /* the address a QR code should hold: scanning it opens the phone's AR camera */
-    arUrl: function (key) { return 'https://ngar.vercel.app/ar.html?m=' + encodeURIComponent(key); },
+    /* the address a QR code holds: api/ar.js sends the phone straight into its AR camera */
+    arUrl: function (key) { return 'https://ngar.vercel.app/ar/' + encodeURIComponent(key); },
     qrImg: function (key, size) {
       return 'https://api.qrserver.com/v1/create-qr-code/?size=' + (size || 240) + 'x' + (size || 240) + '&margin=8&data=' + encodeURIComponent(this.arUrl(key));
     },

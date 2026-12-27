@@ -381,7 +381,7 @@
   $('#actAR').addEventListener('click', function (e) {
     e.stopPropagation();
     userAct();
-    if (window.NGAR_AR && NGAR_AR.isPhone()) { location.href = 'ar.html?m=' + encodeURIComponent(M[cur].key); return; }
+    if (window.NGAR_AR && NGAR_AR.isPhone()) { location.href = 'ar/' + encodeURIComponent(M[cur].key); return; }
     arQR();
     arPop.hidden = !arPop.hidden;
   });

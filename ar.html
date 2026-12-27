@@ -34,6 +34,8 @@
     .desk { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; border-radius: 26px; padding: 22px 24px; box-shadow: var(--card-shadow); max-width: 340px; }
     .desk img { width: 200px; height: 200px; }
     .desk p { margin: 0; color: var(--sub); }
+    .stage.is-3d { width: min(92vw, 560px); }
+    .stage model-viewer { width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
     [hidden] { display: none !important; }
     .spin { display: inline-block; animation: ngspin 1s linear infinite; }
   </style>
@@ -65,20 +67,38 @@
     'use strict';
     var T = {
       en: { opening: 'Opening your camera…', tap: 'If the camera does not open, tap the button.', go: 'View in your space', view3d: 'View in 3D instead',
-            desk: 'Scan this code with your phone camera to place the model in your space.', missing: 'This model was not found.', browse: 'See all industries' },
+            desk: 'Scan this code with your phone camera to place the model in your space.', noar: 'AR is not available on this device. Turn the model in 3D instead.', missing: 'This model was not found.', browse: 'See all industries' },
       fr: { opening: 'Ouverture de la caméra…', tap: 'Si la caméra ne s’ouvre pas, touchez le bouton.', go: 'Voir chez vous', view3d: 'Voir en 3D',
-            desk: 'Scannez ce code avec l’appareil photo de votre téléphone pour placer le modèle chez vous.', missing: 'Modèle introuvable.', browse: 'Voir tous les secteurs' },
+            desk: 'Scannez ce code avec l’appareil photo de votre téléphone pour placer le modèle chez vous.', noar: 'La RA n’est pas disponible sur cet appareil. Faites tourner le modèle en 3D.', missing: 'Modèle introuvable.', browse: 'Voir tous les secteurs' },
       ar: { opening: 'جارٍ فتح الكاميرا…', tap: 'إذا لم تُفتح الكاميرا، انقر على الزر.', go: 'اعرضه في مساحتك', view3d: 'العرض ثلاثي الأبعاد',
-            desk: 'امسح هذا الرمز بكاميرا هاتفك لوضع النموذج في مساحتك.', missing: 'لم يتم العثور على هذا النموذج.', browse: 'عرض جميع القطاعات' }
+            desk: 'امسح هذا الرمز بكاميرا هاتفك لوضع النموذج في مساحتك.', noar: 'الواقع المعزز غير متاح على هذا الجهاز. يمكنك تدوير النموذج ثلاثي الأبعاد.', missing: 'لم يتم العثور على هذا النموذج.', browse: 'عرض جميع القطاعات' }
     };
     var lang = (localStorage.getItem('nextgenar_lang') || navigator.language || 'en').slice(0, 2);
     var t = T[lang] || T.en;
     if (lang === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
     else if (lang === 'fr') document.documentElement.lang = 'fr';
 
-    var AR = window.NGAR_AR, key = new URLSearchParams(location.search).get('m'), m = AR.models[key];
+    if (/github\.io$/.test(location.hostname)) { location.replace('https://ngar.vercel.app/ar.html' + location.search); return; }
+    var q = new URLSearchParams(location.search), web = q.get('web') === '1';
+    var AR = window.NGAR_AR, key = q.get('m'), m = AR.models[key];
     var $ = function (id) { return document.getElementById(id); };
     var abs = function (u) { return new URL(u, location.href).href; };
+
+    /* browser 3D viewer: used when native AR is not available, and on computers */
+    function viewer3d(m) {
+      if (!customElements.get('model-viewer') && !document.getElementById('mvjs')) {
+        var sc = document.createElement('script'); sc.type = 'module'; sc.id = 'mvjs';
+        sc.src = 'https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js'; document.head.appendChild(sc);
+      }
+      var mv = document.createElement('model-viewer');
+      mv.setAttribute('src', abs(m.arGlb)); mv.setAttribute('poster', abs(m.poster)); mv.setAttribute('ios-src', abs(m.usdz));
+      mv.setAttribute('alt', m.name + ' — 3D model');
+      ['camera-controls', 'auto-rotate', 'ar'].forEach(function (a) { mv.setAttribute(a, ''); });
+      mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look'); mv.setAttribute('shadow-intensity', '1');
+      mv.setAttribute('touch-action', 'pan-y'); mv.setAttribute('interaction-prompt', 'auto');
+      $('stage').classList.add('is-3d'); $('stage').appendChild(mv);
+      $('view3d').hidden = true;
+    }
 
     function start(m) {
     if (!m) {
@@ -96,6 +116,16 @@
     var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var android = /Android/i.test(ua);
 
+    var phone = ios || android;
+    if (!phone || web) {
+      viewer3d(m);
+      if (phone) { $('msg').textContent = t.noar; return; }
+      /* computer: also show the QR code to scan with a phone */
+      $('qr').src = AR.qrImg(key, 400); $('qr').alt = 'QR code — ' + m.name;
+      $('deskTxt').textContent = t.desk; $('desk').hidden = false;
+      return;
+    }
+
     var poster = new Image(); poster.className = 'poster'; poster.alt = m.name; poster.src = m.poster;
     var url;
     if (ios) {
@@ -111,10 +141,10 @@
       url = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(abs(m.arGlb)) +
         '&mode=ar_preferred&resizable=true&title=' + encodeURIComponent(m.name) + '&link=' + encodeURIComponent(back) +
         '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;' +
-        'S.browser_fallback_url=' + encodeURIComponent(back) + ';end;';
+        'S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname + '?m=' + encodeURIComponent(key) + '&web=1') + ';end;';
     }
 
-    if (url) {
+    {
       $('go').href = url; $('go').hidden = false;
       /* open the camera straight away, once; coming back to this page shows the button */
       var flag = 'ngar-ar-' + key;
@@ -126,10 +156,6 @@
       } else {
         $('msg').textContent = t.tap;
       }
-    } else {
-      /* computer: show the QR code to scan with a phone */
-      $('qr').src = AR.qrImg(key, 400); $('qr').alt = 'QR code — ' + m.name;
-      $('deskTxt').textContent = t.desk; $('desk').hidden = false;
     }
     }
 

@@ -29,7 +29,7 @@
     if (ar) ar.addEventListener('click', function (e) {
       e.preventDefault();
       if (window.NGAR_AR && NGAR_AR.isPhone()) {
-        location.href = '../ar.html?m=' + encodeURIComponent(card.id); return;
+        location.href = '../ar/' + encodeURIComponent(card.id); return;
       }
       var mv = load(card);
       if (mv && mv.canActivateAR) { mv.activateAR(); return; }

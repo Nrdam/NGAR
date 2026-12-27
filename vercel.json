@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/ar/:key", "destination": "/api/ar?m=:key" }
+  ],
+  "headers": [
+    { "source": "/(.*)\\.usdz", "headers": [{ "key": "Content-Type", "value": "model/vnd.usdz+zip" }] },
+    { "source": "/(.*)\\.glb", "headers": [{ "key": "Content-Type", "value": "model/gltf-binary" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}
