@@ -1,0 +1,10 @@
+{
+  "key": "burger",
+  "name": "Classic Burger",
+  "type": "Burgers",
+  "description": "Stacked beef burger with cheese, salad and a toasted sesame bun.",
+  "size": {
+    "width": 0.12
+  },
+  "builtIn": true
+}
