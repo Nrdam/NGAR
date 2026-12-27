@@ -1,0 +1,10 @@
+{
+  "key": "pizza",
+  "name": "Margherita Pizza",
+  "type": "Pizza",
+  "description": "Tomato, mozzarella and basil, with a slice being lifted.",
+  "size": {
+    "width": 0.3
+  },
+  "builtIn": true
+}
