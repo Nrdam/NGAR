@@ -444,3 +444,19 @@ body.ng-leaving main, body.ng-leaving .footer { opacity: 0; transform: translate
   .navmenu .soon-tag { font-size: 9px; padding: 2px 6px; letter-spacing: .04em; }
   .navmenu .dropdown li.nav-soon > a > span { white-space: normal; line-height: 1.25; }
 }
+
+/* Portfolio: every model, grouped by industry */
+.pf-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+.pf-chips button { border: 0; border-radius: 999px; padding: 8px 16px; font: 700 14px var(--default-font); color: var(--ink); background: #fff; box-shadow: var(--card-shadow); transition: transform .35s var(--spring), background .3s; }
+.pf-chips button b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; font-size: 12px; background: var(--esp); color: var(--gold); }
+.pf-chips button:hover { transform: translateY(-2px); }
+.pf-chips button.is-on { background: var(--esp); color: #fff; }
+.pf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 26px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding-bottom: 8px; }
+.pf-head h3 { margin: 0; font-weight: 800; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: -0.02em; color: var(--ink); }
+.pf-head h3 small { font-size: .55em; font-weight: 800; color: var(--sub); margin-inline-start: 6px; }
+.pf-head a { font-weight: 700; font-size: 14px; color: var(--ink); white-space: nowrap; }
+.pf-head a:hover { color: var(--burnt); }
+.portfolio-card-item .pf-thumb { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; padding: 12px; }
+.portfolio-card-item .portfolio-card-info h4 { font-size: 1.05rem; font-weight: 700; margin: 0 0 2px; }
+.portfolio-card-item .portfolio-card-info p { font-size: .85rem; margin: 0; }
+[data-group][hidden] { display: none !important; }

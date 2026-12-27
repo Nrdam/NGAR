@@ -243,6 +243,8 @@
       "ind.wip_desc": "We are creating the first 3D and AR models for this industry. Have a product you would like to see here? Tell us about it.",
       "ind.wip_btn": "Discuss your project",
       "ind.other": "Explore other industries",
+
+      "ind.open_page": "Open the industry page",
       "ind.live_title": "Industries with live 3D models",
       "ind.cta_title": "Want your products in 3D and AR?",
       "ind.cta_desc": "Send us your products and we will turn them into 3D models your customers can place in their own space.",
@@ -484,6 +486,8 @@
       "ind.wip_desc": "Nous créons les premiers modèles 3D et RA pour ce secteur. Vous avez un produit à présenter ici ? Parlez-nous-en.",
       "ind.wip_btn": "Parlons de votre projet",
       "ind.other": "Découvrir les autres secteurs",
+
+      "ind.open_page": "Voir la page du secteur",
       "ind.live_title": "Secteurs avec des modèles 3D en ligne",
       "ind.cta_title": "Vos produits en 3D et en RA ?",
       "ind.cta_desc": "Envoyez-nous vos produits et nous les transformerons en modèles 3D que vos clients pourront placer chez eux.",
@@ -727,6 +731,8 @@
       "ind.wip_desc": "نعمل على إنشاء أول النماذج ثلاثية الأبعاد ونماذج الواقع المعزز لهذا القطاع. هل لديك منتج تود عرضه هنا؟ أخبرنا عنه.",
       "ind.wip_btn": "ناقش مشروعك",
       "ind.other": "استكشف القطاعات الأخرى",
+
+      "ind.open_page": "افتح صفحة القطاع",
       "ind.live_title": "قطاعات بنماذج ثلاثية الأبعاد متاحة",
       "ind.cta_title": "هل تريد منتجاتك بتقنية ثلاثية الأبعاد والواقع المعزز؟",
       "ind.cta_desc": "أرسل لنا منتجاتك وسنحوّلها إلى نماذج ثلاثية الأبعاد يمكن لعملائك وضعها في مساحتهم الخاصة.",
