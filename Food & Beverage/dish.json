@@ -1,0 +1,10 @@
+{
+  "key": "dish",
+  "name": "Fries Bowl",
+  "type": "Sides",
+  "description": "Crispy fries served in a dark bowl.",
+  "size": {
+    "width": 0.16
+  },
+  "builtIn": true
+}
