@@ -426,3 +426,21 @@ body.ng-leaving main, body.ng-leaving .footer { opacity: 0; transform: translate
 .ind-live .row a:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); color: var(--ink); }
 .ind-live .row a img { width: 64px; height: 64px; object-fit: contain; }
 .ind-live .row a small { display: block; font-weight: 600; color: var(--sub); }
+
+/* Industries menu: sectors not open yet */
+.navmenu .dropdown li.nav-soon > a { pointer-events: none; cursor: default; color: color-mix(in oklab, var(--ink) 45%, #fff); }
+.navmenu .dropdown li.nav-soon > a i { opacity: .5; }
+.navmenu .soon-tag { margin-inline-start: auto; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  background: color-mix(in srgb, var(--tip) 16%, #fff); color: color-mix(in oklab, var(--ink) 70%, var(--tip)); }
+.navmenu .dropdown li.nav-soon > a > span { margin-inline-end: 10px; }
+.usecase-link.is-soon { cursor: default; }
+.usecase-link.is-soon .usecase-card::after { display: none; }
+.usecase-link.is-soon .usecase-card:hover { transform: none; }
+/* Industries menu: one alignment for every row (icon, name, then the tag) */
+.navmenu .dropdown ul a { justify-content: flex-start; }
+.navmenu .dropdown ul a > i { flex-shrink: 0; }
+.navmenu .dropdown ul a > span { min-width: 0; }
+@media (max-width: 1199px) {
+  .navmenu .soon-tag { font-size: 9px; padding: 2px 6px; letter-spacing: .04em; }
+  .navmenu .dropdown li.nav-soon > a > span { white-space: normal; line-height: 1.25; }
+}
