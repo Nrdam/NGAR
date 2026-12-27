@@ -1,0 +1,7 @@
+{
+  "name": "3d-ar-catalog-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds catalog.json and the AR files for the NextGenAR website",
+  "dependencies": { "playwright": "1.66.0" }
+}

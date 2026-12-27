@@ -1,10 +1,10 @@
 /* NextGenAR — model catalog.
-   Models are uploaded to the category folders of the Nrdam/3D-AR repository. A GitHub Action there
+   Models are uploaded to the category folders at the root of this repository (Nrdam/NGAR). A GitHub Action
    builds catalog.json (with previews and AR files); this script reads it so new models appear on the
    site without editing it, and opens "Coming Soon" industries as soon as they have a model. */
 (function () {
   'use strict';
-  var BASE = 'https://nrdam.github.io/3D-AR/', URL_ = BASE + 'catalog.json', CK = 'ngar-catalog-v1', TTL = 5 * 60 * 1000;
+  var BASE = new URL('../../', document.currentScript.src).href, URL_ = BASE + 'catalog.json', CK = 'ngar-catalog-v1', TTL = 5 * 60 * 1000;
   var I18N = { 'food-beverage': 'restaurants', 'jewelry-watches': 'jewelry', 'furniture-decor': 'furniture', 'fashion-accessories': 'fashion',
     'automotive': 'automotive', 'retail-ecommerce': 'ecommerce', 'art-collectibles': 'art', 'real-estate': 'realestate' };
 

@@ -1,0 +1,10 @@
+{
+  "key": "chair",
+  "name": "Modern Chair",
+  "type": "Lounge",
+  "description": "Upholstered lounge chair with a sculpted wooden frame.",
+  "size": {
+    "height": 0.85
+  },
+  "builtIn": true
+}

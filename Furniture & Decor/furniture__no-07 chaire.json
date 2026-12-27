@@ -1,0 +1,10 @@
+{
+  "key": "chair-07",
+  "name": "Chair N°07",
+  "type": "Office",
+  "description": "Office chair with headrest, armrests and swivel base.",
+  "size": {
+    "height": 0.8
+  },
+  "builtIn": true
+}

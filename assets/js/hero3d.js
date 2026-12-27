@@ -8,7 +8,7 @@
   var hero = document.getElementById('hero3');
   if (!hero) return;
 
-  var GH = 'https://raw.githubusercontent.com/Nrdam/3D-AR/main/Furniture%20%26%20Decor/';
+  var GH = 'Furniture%20%26%20Decor/';
   // y1 = bottom of the object in its still image (fraction), used to put every object on the same floor line
   var M = [
     { name: 'Modern Chair',  type: 'Lounge',  key: 'chair',        src: GH + 'chair.glb',                          theme: 'Aqua',      y1: 0.930 },

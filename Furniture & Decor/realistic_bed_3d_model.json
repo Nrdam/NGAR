@@ -1,0 +1,10 @@
+{
+  "key": "bed",
+  "name": "Realistic Bed",
+  "type": "Bedroom",
+  "description": "Upholstered double bed with headboard and bedding.",
+  "size": {
+    "depth": 2.1
+  },
+  "builtIn": true
+}

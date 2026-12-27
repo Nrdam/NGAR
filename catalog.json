@@ -1,0 +1,168 @@
+{
+  "updated": "2026-12-27T17:58:14.780Z",
+  "base": "https://nrdam.github.io/NGAR/",
+  "categories": {
+    "food-beverage": {
+      "name": "Food & Beverage",
+      "folder": "Food & Beverage",
+      "models": [
+        {
+          "key": "burger",
+          "name": "Classic Burger",
+          "type": "Burgers",
+          "description": "Stacked beef burger with cheese, salad and a toasted sesame bun.",
+          "file": "Food & Beverage/Burger.glb",
+          "hash": "16029ca4bf34056f3e0b97e07184663bd9626cf0",
+          "size": {
+            "width": 0.12
+          },
+          "builtIn": true
+        },
+        {
+          "key": "couscous",
+          "name": "Moroccan Couscous",
+          "type": "Traditional",
+          "description": "Couscous with meat, chickpeas and vegetables on a traditional plate.",
+          "file": "Food & Beverage/couscous.glb",
+          "hash": "d7666ebbdfbbcdb8ad0f0b4803f1f5445468bfea",
+          "size": {
+            "max": 0.32
+          },
+          "builtIn": true
+        },
+        {
+          "key": "dish",
+          "name": "Fries Bowl",
+          "type": "Sides",
+          "description": "Crispy fries served in a dark bowl.",
+          "file": "Food & Beverage/dish.glb",
+          "hash": "274931bf94f36ebcbd07fe72d6f2787720159195",
+          "size": {
+            "width": 0.16
+          },
+          "builtIn": true
+        },
+        {
+          "key": "pizza-2",
+          "name": "Cheese Pizza",
+          "type": "Pizza",
+          "description": "Golden crust and melted cheese, with a slice pulled away.",
+          "file": "Food & Beverage/pizza 2.glb",
+          "hash": "e4a194aeb00f3b47ea16e8d853c8330372e99189",
+          "size": {
+            "width": 0.3
+          },
+          "builtIn": true
+        },
+        {
+          "key": "pizza",
+          "name": "Margherita Pizza",
+          "type": "Pizza",
+          "description": "Tomato, mozzarella and basil, with a slice being lifted.",
+          "file": "Food & Beverage/Pizza.glb",
+          "hash": "4e6bd94c8a4f65be4682f8528673fa6669f9053e",
+          "size": {
+            "width": 0.3
+          },
+          "builtIn": true
+        }
+      ]
+    },
+    "jewelry-watches": {
+      "name": "Jewelry & Watches",
+      "folder": "Jewelry & Watches",
+      "models": []
+    },
+    "furniture-decor": {
+      "name": "Furniture & Decor",
+      "folder": "Furniture & Decor",
+      "models": [
+        {
+          "key": "chair",
+          "name": "Modern Chair",
+          "type": "Lounge",
+          "description": "Upholstered lounge chair with a sculpted wooden frame.",
+          "file": "Furniture & Decor/chair.glb",
+          "hash": "d87731d2aae587db071b6160b3566c2b5ed809d0",
+          "size": {
+            "height": 0.85
+          },
+          "builtIn": true
+        },
+        {
+          "key": "chair-07",
+          "name": "Chair N°07",
+          "type": "Office",
+          "description": "Office chair with headrest, armrests and swivel base.",
+          "file": "Furniture & Decor/furniture__no-07 chaire.glb",
+          "hash": "95648a004d6c5c952e53cd60de0fb586174c4dd5",
+          "size": {
+            "height": 0.8
+          },
+          "builtIn": true
+        },
+        {
+          "key": "gaming-chair",
+          "name": "Gaming Chair",
+          "type": "Gaming",
+          "description": "Racing-style gaming chair with a high back.",
+          "file": "Furniture & Decor/gaming_chair.glb",
+          "hash": "aaa3906190d054032146a9f8fb3181dd25050639",
+          "size": {
+            "height": 1.3
+          },
+          "builtIn": true
+        },
+        {
+          "key": "luxury-couch",
+          "name": "Luxury Couch",
+          "type": "Sofas",
+          "description": "Black modern couch with deep cushions.",
+          "file": "Furniture & Decor/luxury_modern_couch_-_black.glb",
+          "hash": "4423b9e3b50152742e1ffb40c5fde050c2fcf74c",
+          "size": {
+            "width": 2.2
+          },
+          "builtIn": true
+        },
+        {
+          "key": "bed",
+          "name": "Realistic Bed",
+          "type": "Bedroom",
+          "description": "Upholstered double bed with headboard and bedding.",
+          "file": "Furniture & Decor/realistic_bed_3d_model.glb",
+          "hash": "671e8121c98ec54ac6ebb75374918caebfcfcf8c",
+          "size": {
+            "depth": 2.1
+          },
+          "builtIn": true
+        }
+      ]
+    },
+    "fashion-accessories": {
+      "name": "Fashion & Accessories",
+      "folder": "Fashion & Accessories",
+      "models": []
+    },
+    "automotive": {
+      "name": "Automotive",
+      "folder": "Automotive",
+      "models": []
+    },
+    "retail-ecommerce": {
+      "name": "Retail & E-Commerce",
+      "folder": "Retail & E-Commerce",
+      "models": []
+    },
+    "art-collectibles": {
+      "name": "Art & Collectibles",
+      "folder": "Art & Collectibles",
+      "models": []
+    },
+    "real-estate": {
+      "name": "Real Estate",
+      "folder": "Real Estate",
+      "models": []
+    }
+  }
+}

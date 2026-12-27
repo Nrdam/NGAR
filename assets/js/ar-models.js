@@ -1,11 +1,11 @@
 /* NextGenAR — every model that can be opened in AR.
    glb  = Android (Google Scene Viewer) and the 3D viewers
    usdz = iPhone / iPad (Apple AR Quick Look), hosted on this site
-   To add a model: put its .glb in the Nrdam/3D-AR repo, add a USDZ to assets/models/,
+   Original models are in the category folders at the root of this repo; real-size AR copies in assets/models/,
    a still image to assets/img/posters/, then one line here. */
 (function () {
   /* glb = original model; arGlb / usdz = copies at real-world size for phone AR (Android / iPhone) */
-  var R = 'https://raw.githubusercontent.com/Nrdam/3D-AR/main/';
+  var R = 'https://nrdam.github.io/NGAR/';
   var F = R + 'Furniture%20%26%20Decor/';
   var FOOD = 'industries/food-beverage.html', FURN = 'industries/furniture-decor.html';
   function m(name, glb, page) { return { name: name, glb: glb, page: page }; }

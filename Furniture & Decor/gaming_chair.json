@@ -1,0 +1,10 @@
+{
+  "key": "gaming-chair",
+  "name": "Gaming Chair",
+  "type": "Gaming",
+  "description": "Racing-style gaming chair with a high back.",
+  "size": {
+    "height": 1.3
+  },
+  "builtIn": true
+}

@@ -2,7 +2,7 @@
    Each model card shows a still image first; the 3D model downloads only when the visitor taps
    the card or "View in AR". "View in AR" opens the AR camera on phones; on a computer it shows a
    QR code. A link to #model-id preloads that model.
-   Models uploaded later to the matching folder of the 3D-AR repository are added from the
+   Models uploaded later to the matching category folder of this repository are added from the
    catalog (see catalog.js), so the page grows without being edited. */
 (function () {
   'use strict';

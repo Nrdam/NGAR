@@ -133,7 +133,7 @@
     }
     }
 
-    /* models added later to the 3D-AR repository come from its catalog */
+    /* models added later to a category folder come from catalog.json */
     if (m || !window.NGAR_CATALOG) start(m);
     else NGAR_CATALOG.find(key).then(function (f) {
       var c = f && f.model, A = NGAR_CATALOG.abs;
