@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:26:06.062Z",
+  "updated": "2026-12-28T19:41:19.691Z",
   "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
@@ -99,16 +99,16 @@
           "file": "Jewelry & Watches/ring-_diamonds.glb",
           "hash": "c215f67addca6b3fa8dc6de6d30dfcfa70b97d1d",
           "size": null,
-          "scale": 1,
+          "poster": "ar-files/jewelry-watches/ring-diamonds.webp",
+          "thumb": "ar-files/jewelry-watches/ring-diamonds-thumb.webp",
+          "usdz": "ar-files/jewelry-watches/ring-diamonds.usdz",
+          "arGlb": "Jewelry & Watches/ring-_diamonds.glb",
           "dims": [
             462.005,
             486.7,
             366.676
           ],
-          "arGlb": "Jewelry & Watches/ring-_diamonds.glb",
-          "poster": "ar-files/jewelry-watches/ring-diamonds.webp",
-          "thumb": "ar-files/jewelry-watches/ring-diamonds-thumb.webp",
-          "usdz": "ar-files/jewelry-watches/ring-diamonds.usdz",
+          "scale": 1,
           "warning": "In AR this model will be 486.70 m on its longest side. If that is wrong, add a \"size\" to its .json file."
         }
       ]
@@ -184,6 +184,25 @@
       "folder": "Fashion & Accessories",
       "models": [
         {
+          "key": "birkin-ok",
+          "name": "BIRKIN Ok",
+          "type": "Fashion & Accessories",
+          "description": "",
+          "file": "Fashion & Accessories/BIRKIN_ok.glb",
+          "hash": "dce99ce1a1d8438778461e2c9bb3e29b0625539f",
+          "size": null,
+          "scale": 1,
+          "dims": [
+            0.572,
+            0.512,
+            0.456
+          ],
+          "arGlb": "Fashion & Accessories/BIRKIN_ok.glb",
+          "poster": "ar-files/fashion-accessories/birkin-ok.webp",
+          "thumb": "ar-files/fashion-accessories/birkin-ok-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/birkin-ok.usdz"
+        },
+        {
           "key": "nike-snkr",
           "name": "Nike Snkr",
           "type": "Fashion & Accessories",
@@ -201,6 +220,25 @@
             0.265
           ],
           "scale": 1
+        },
+        {
+          "key": "portadocumentos-jacquard",
+          "name": "Portadocumentos Jacquard",
+          "type": "Fashion & Accessories",
+          "description": "",
+          "file": "Fashion & Accessories/portadocumentos_jacquard.glb",
+          "hash": "810aa0ab987ea8bfcf57a20a5efd423a3946338c",
+          "size": null,
+          "scale": 1,
+          "dims": [
+            1.599,
+            1.356,
+            0.569
+          ],
+          "arGlb": "Fashion & Accessories/portadocumentos_jacquard.glb",
+          "poster": "ar-files/fashion-accessories/portadocumentos-jacquard.webp",
+          "thumb": "ar-files/fashion-accessories/portadocumentos-jacquard-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz"
         }
       ]
     },
