@@ -12,8 +12,8 @@
   // one model per industry. y1 = bottom of the object in its still image (fraction), used to put every object on the same floor line
   var P = 'assets/img/posters/';
   var M = [
-    { name: 'Chair N°07',       cat: 'Furniture', type: 'Office',   key: 'chair-07',     theme: 'Glacier',   y1: 0.974,
-      src: 'Furniture%20%26%20Decor/furniture__no-07%20chaire.glb', poster: P + 'chair-07.webp', thumb: P + 'chair-07-thumb.webp' },
+    { name: 'Gaming Chair',     cat: 'Furniture', type: 'Gaming',   key: 'gaming-chair', theme: 'Glacier',   y1: 0.952,
+      src: 'Furniture%20%26%20Decor/gaming_chair.glb', poster: P + 'gaming-chair.webp', thumb: P + 'gaming-chair-thumb.webp' },
     { name: 'Margherita Pizza', cat: 'Food',      type: 'Pizza',    key: 'pizza',        theme: 'Ember',     y1: 0.750,
       src: 'Food%20%26%20Beverage/Pizza.glb', poster: P + 'pizza.webp', thumb: P + 'pizza-thumb.webp' },
     { name: 'Nike Snkr',        cat: 'Fashion',   type: 'Sneakers', key: 'nike-snkr',    theme: 'Aqua',      y1: 0.820,
@@ -21,7 +21,11 @@
     { name: 'Luxury Watch',     cat: 'Jewelry',   type: 'Watch',    key: 'luxury-watch', theme: 'Sandstone', y1: 0.924,
       src: 'Jewelry%20%26%20Watches/Luxury%20Watch.glb', poster: 'ar-files/jewelry-watches/luxury-watch.webp', thumb: 'ar-files/jewelry-watches/luxury-watch-thumb.webp' }
   ];
-  var AUTO_MS = 5000;   // time on screen for each model
+  var AUTO_MS = 5000;    // time each model stays on screen once its 3D version is shown
+  var LOAD_MAX = 25000;  // longest wait for a 3D file before moving on with the still image
+  // Computers load every model in 3D. Phones (and data-saver mode) show still images until touched,
+  // because the four files weigh about 80 MB together.
+  var eager3D = matchMedia('(pointer: fine)').matches && !(navigator.connection && navigator.connection.saveData);
   var START = 0;
   var N = M.length;
   var FLOOR = 0.95;
@@ -55,7 +59,7 @@
   var arPop = $('#arPop');
 
   var cur = START, act = 0, busy = false, queued = null, saved = 0;
-  var autoTimer = null, interacted = false, introDone = false, heroVisible = true;
+  var autoTimer = null, interacted = eager3D, introDone = false, heroVisible = true;
 
   /* ---------- theme ---------- */
   var metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -242,14 +246,28 @@
   /* ---------- autoplay: next model every 5 s, looping ----------
      It keeps running after the visitor clicks; a manual change restarts the countdown,
      and it waits while the pointer is on the model (someone turning it). */
-  var hoverModel = false;
+  var hoverModel = false, shownAt = 0, cueAt = 0;
   function startAuto() {
     if (reduce || !introDone) return;
-    clearInterval(autoTimer);
+    shownAt = 0; cueAt = performance.now();
+    if (autoTimer) return;
     autoTimer = setInterval(function () {
-      if (!heroVisible || document.hidden || busy || hoverModel || !arPop.hidden) return;
-      go((cur + 1) % N, false);
-    }, AUTO_MS);
+      var now = performance.now();
+      if (!heroVisible || document.hidden || busy || hoverModel || !arPop.hidden) { shownAt = 0; cueAt = now; return; }
+      var mv = layers[act].querySelector('model-viewer');
+      var ready = !mv.getAttribute('src') || mv.loaded || now - cueAt > LOAD_MAX;
+      if (!ready) return;                       // still downloading: the 5 s start when it appears
+      if (!shownAt) { shownAt = now; preloadNext(); }
+      if (now - shownAt >= AUTO_MS) { go((cur + 1) % N, false); shownAt = 0; cueAt = now; }
+    }, 200);
+  }
+  // fetch the next model's file in the background so it is ready when its turn comes
+  var preloaded = {};
+  function preloadNext() {
+    if (!interacted) return;
+    var n = M[(cur + 1) % N].src;
+    if (preloaded[n]) return; preloaded[n] = 1;
+    fetch(n, { priority: 'low' }).catch(function () { preloaded[n] = 0; });
   }
   function userAct() {
     if (!interacted) { interacted = true; ensure3D(); }
