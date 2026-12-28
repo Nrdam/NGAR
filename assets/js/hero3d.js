@@ -11,21 +11,23 @@
 
   // one model per industry. y1 = bottom of the object in its still image (fraction), used to put every object on the same floor line
   var P = 'assets/img/posters/';
+  // light copies of the models for the web (about 2.6 MB in total instead of 80 MB): simplified,
+  // Draco geometry, WebP textures, made with gltf-transform from the files in the category folders
+  var W = 'assets/models/web/';
   var M = [
     { name: 'Gaming Chair',     cat: 'Furniture', type: 'Gaming',   key: 'gaming-chair', theme: 'Glacier',   y1: 0.952,
-      src: 'Furniture%20%26%20Decor/gaming_chair.glb', poster: P + 'gaming-chair.webp', thumb: P + 'gaming-chair-thumb.webp' },
+      src: W + 'gaming-chair.glb', poster: P + 'gaming-chair.webp', thumb: P + 'gaming-chair-thumb.webp' },
     { name: 'Margherita Pizza', cat: 'Food',      type: 'Pizza',    key: 'pizza',        theme: 'Ember',     y1: 0.750,
-      src: 'Food%20%26%20Beverage/Pizza.glb', poster: P + 'pizza.webp', thumb: P + 'pizza-thumb.webp' },
+      src: W + 'pizza.glb', poster: P + 'pizza.webp', thumb: P + 'pizza-thumb.webp' },
     { name: 'Nike Snkr',        cat: 'Fashion',   type: 'Sneakers', key: 'nike-snkr',    theme: 'Aqua',      y1: 0.820,
-      src: 'Fashion%20%26%20Accessories/nike_snkr.glb', poster: 'ar-files/fashion-accessories/nike-snkr.webp', thumb: 'ar-files/fashion-accessories/nike-snkr-thumb.webp' },
+      src: W + 'nike-snkr.glb', poster: 'ar-files/fashion-accessories/nike-snkr.webp', thumb: 'ar-files/fashion-accessories/nike-snkr-thumb.webp' },
     { name: 'Luxury Watch',     cat: 'Jewelry',   type: 'Watch',    key: 'luxury-watch', theme: 'Sandstone', y1: 0.924,
-      src: 'Jewelry%20%26%20Watches/Luxury%20Watch.glb', poster: 'ar-files/jewelry-watches/luxury-watch.webp', thumb: 'ar-files/jewelry-watches/luxury-watch-thumb.webp' }
+      src: W + 'luxury-watch.glb', poster: 'ar-files/jewelry-watches/luxury-watch.webp', thumb: 'ar-files/jewelry-watches/luxury-watch-thumb.webp' }
   ];
   var AUTO_MS = 5000;    // time each model stays on screen once its 3D version is shown
   var LOAD_MAX = 25000;  // longest wait for a 3D file before moving on with the still image
-  // Computers load every model in 3D. Phones (and data-saver mode) show still images until touched,
-  // because the four files weigh about 80 MB together.
-  var eager3D = matchMedia('(pointer: fine)').matches && !(navigator.connection && navigator.connection.saveData);
+  // every device loads the models in 3D, except in data-saver mode (still images until touched)
+  var eager3D = !(navigator.connection && navigator.connection.saveData);
   var START = 0;
   var N = M.length;
   var FLOOR = 0.95;
@@ -55,10 +57,9 @@
   var nameEl = $('[data-f="name"]'), numEl = $('[data-f="num"]'), typeEl = $('[data-f="type"]');
   var avatar = $('.acct .avatar'), fill = $('.bar .fill'), valEl = $('.bar .val');
   var btnPrev = $('.arrow.prev'), btnNext = $('.arrow.next');
-  var keyB = $('#actSave .key'), badge = $('#actSave .badge3');
   var arPop = $('#arPop');
 
-  var cur = START, act = 0, busy = false, queued = null, saved = 0;
+  var cur = START, act = 0, busy = false, queued = null;
   var autoTimer = null, interacted = eager3D, introDone = false, heroVisible = true;
 
   /* ---------- theme ---------- */
@@ -165,6 +166,7 @@
     var mv = L.querySelector('model-viewer');
     mv.removeAttribute('src');
     mv.setAttribute('poster', poster(i));
+    mv.style.setProperty('--still', 'url("' + poster(i) + '")');
     mv.setAttribute('alt', M[i].name + ' — 3D model');
     mv.style.setProperty('--dy', ((FLOOR - M[i].y1) * 100).toFixed(2) + '%');
     orbitFlip ^= 1;
@@ -255,7 +257,7 @@
       var now = performance.now();
       if (!heroVisible || document.hidden || busy || hoverModel || !arPop.hidden) { shownAt = 0; cueAt = now; return; }
       var mv = layers[act].querySelector('model-viewer');
-      var ready = !mv.getAttribute('src') || mv.loaded || now - cueAt > LOAD_MAX;
+      var ready = !mv.getAttribute('src') || mv.loaded || !customElements.get('model-viewer') || now - cueAt > LOAD_MAX;
       if (!ready) return;                       // still downloading: the 5 s start when it appears
       if (!shownAt) { shownAt = now; preloadNext(); }
       if (now - shownAt >= AUTO_MS) { go((cur + 1) % N, false); shownAt = 0; cueAt = now; }
@@ -285,7 +287,6 @@
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
     if (e.key === 'ArrowLeft') { userAct(); step(-1); e.preventDefault(); }
     else if (e.key === 'ArrowRight') { userAct(); step(1); e.preventDefault(); }
-    else if (e.key === 'b' || e.key === 'B') { saveModel(); }
     else if (e.key === 'Escape') { arPop.hidden = true; }
   });
   var tx = 0, ty = 0, tOn = false;
@@ -333,37 +334,6 @@
   function kick() { if (!raf && !reduce && heroVisible) raf = requestAnimationFrame(frame); }
   new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; kick(); }).observe(hero);
 
-  /* ---------- save (fly to the B key) ---------- */
-  function saveModel() {
-    userAct();
-    if (reduce) { landSave(); return; }
-    var r = shoeWrap.getBoundingClientRect(), k = keyB.getBoundingClientRect();
-    var dyPct = FLOOR - M[cur].y1;
-    var f = document.createElement('div');
-    f.className = 'flyer';
-    f.style.cssText = 'left:' + r.left + 'px;top:' + (r.top + dyPct * r.height) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;';
-    f.innerHTML = '<img src="' + poster(cur) + '" alt="">';
-    document.body.appendChild(f);
-    var sx = 0, sy = 0, ex = k.left + k.width / 2 - (r.left + r.width / 2), ey = k.top + k.height / 2 - (r.top + dyPct * r.height + r.height / 2);
-    var cx = ex / 2 + ex * 0.1, cy = Math.min(sy, ey) - 160;
-    var frames = [];
-    for (var s = 0; s <= 16; s++) {
-      var t = s / 16, it = 1 - t;
-      var x = it * it * sx + 2 * it * t * cx + t * t * ex, y = it * it * sy + 2 * it * t * cy + t * t * ey;
-      frames.push({ transform: 'translate(' + x + 'px,' + y + 'px) scale(' + (1 - 0.9 * t) + ') rotate(' + (-18 * t) + 'deg)', opacity: t > 0.92 ? 0 : 1 });
-    }
-    var a = f.animate(frames, { duration: 950, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' });
-    a.onfinish = function () { f.remove(); landSave(); };
-  }
-  function landSave() {
-    saved += 1;
-    badge.textContent = saved;
-    if (reduce) { badge.style.scale = '1'; return; }
-    badge.animate([{ scale: saved === 1 ? '0' : '1' }, { scale: '1.35' }, { scale: '1' }], { duration: 480, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-    badge.style.scale = '1';
-    keyB.animate([{ scale: '1 1' }, { scale: '1.28 0.8' }, { scale: '0.9 1.1' }, { scale: '1 1' }], { duration: 520, easing: 'ease-out' });
-  }
-  $('#actSave').addEventListener('click', saveModel);
 
   /* ---------- View in AR ---------- */
   /* a QR code opens ar.html, which starts the phone's AR camera on this model */

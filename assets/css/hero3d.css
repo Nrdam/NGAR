@@ -298,3 +298,6 @@
   :root { transition: none; }
   #hero3 *, #hero3 *::before, #hero3 *::after { transition: none !important; }
 }
+
+/* still image while the 3D library is not running (slow network, old phone browser) */
+.shoe model-viewer:not(:defined) { display: block; background: var(--still) center / contain no-repeat; }
