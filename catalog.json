@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:41:19.691Z",
+  "updated": "2026-12-28T19:58:08.015Z",
   "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
@@ -191,16 +191,16 @@
           "file": "Fashion & Accessories/BIRKIN_ok.glb",
           "hash": "dce99ce1a1d8438778461e2c9bb3e29b0625539f",
           "size": null,
-          "scale": 1,
+          "poster": "ar-files/fashion-accessories/birkin-ok.webp",
+          "thumb": "ar-files/fashion-accessories/birkin-ok-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/birkin-ok.usdz",
+          "arGlb": "Fashion & Accessories/BIRKIN_ok.glb",
           "dims": [
             0.572,
             0.512,
             0.456
           ],
-          "arGlb": "Fashion & Accessories/BIRKIN_ok.glb",
-          "poster": "ar-files/fashion-accessories/birkin-ok.webp",
-          "thumb": "ar-files/fashion-accessories/birkin-ok-thumb.webp",
-          "usdz": "ar-files/fashion-accessories/birkin-ok.usdz"
+          "scale": 1
         },
         {
           "key": "nike-snkr",
@@ -229,16 +229,16 @@
           "file": "Fashion & Accessories/portadocumentos_jacquard.glb",
           "hash": "810aa0ab987ea8bfcf57a20a5efd423a3946338c",
           "size": null,
-          "scale": 1,
+          "poster": "ar-files/fashion-accessories/portadocumentos-jacquard.webp",
+          "thumb": "ar-files/fashion-accessories/portadocumentos-jacquard-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz",
+          "arGlb": "Fashion & Accessories/portadocumentos_jacquard.glb",
           "dims": [
             1.599,
             1.356,
             0.569
           ],
-          "arGlb": "Fashion & Accessories/portadocumentos_jacquard.glb",
-          "poster": "ar-files/fashion-accessories/portadocumentos-jacquard.webp",
-          "thumb": "ar-files/fashion-accessories/portadocumentos-jacquard-thumb.webp",
-          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz"
+          "scale": 1
         }
       ]
     },
