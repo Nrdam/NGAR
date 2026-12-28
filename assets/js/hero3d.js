@@ -1,23 +1,28 @@
 /* NextGenAR — 3D model selector hero.
    Still images (assets/posters) are used for thumbnails and while a model loads;
    only the model on screen is downloaded in 3D, and only once the visitor interacts
-   (the opening model loads straight away). Autoplay shows the still images only. */
+   (the opening model loads straight away). The models change by themselves every 5 seconds;
+   the mouse wheel scrolls the page and no longer changes the model. */
 (function () {
   'use strict';
 
   var hero = document.getElementById('hero3');
   if (!hero) return;
 
-  var GH = 'Furniture%20%26%20Decor/';
-  // y1 = bottom of the object in its still image (fraction), used to put every object on the same floor line
+  // one model per industry. y1 = bottom of the object in its still image (fraction), used to put every object on the same floor line
+  var P = 'assets/img/posters/';
   var M = [
-    { name: 'Modern Chair',  type: 'Lounge',  key: 'chair',        src: GH + 'chair.glb',                          theme: 'Aqua',      y1: 0.930 },
-    { name: 'Chair N°07',    type: 'Office',  key: 'chair-07',     src: GH + 'furniture__no-07%20chaire.glb',       theme: 'Glacier',   y1: 0.974 },
-    { name: 'Gaming Chair',  type: 'Gaming',  key: 'gaming-chair', src: GH + 'gaming_chair.glb',                    theme: 'Ember',     y1: 0.952 },
-    { name: 'Luxury Couch',  type: 'Sofa',    key: 'luxury-couch', src: GH + 'luxury_modern_couch_-_black.glb',     theme: 'Sandstone', y1: 0.766 },
-    { name: 'Realistic Bed', type: 'Bedroom', key: 'bed',          src: GH + 'realistic_bed_3d_model.glb',          theme: 'Lavender',  y1: 0.727 }
+    { name: 'Chair N°07',       cat: 'Furniture', type: 'Office',   key: 'chair-07',     theme: 'Glacier',   y1: 0.974,
+      src: 'Furniture%20%26%20Decor/furniture__no-07%20chaire.glb', poster: P + 'chair-07.webp', thumb: P + 'chair-07-thumb.webp' },
+    { name: 'Margherita Pizza', cat: 'Food',      type: 'Pizza',    key: 'pizza',        theme: 'Ember',     y1: 0.750,
+      src: 'Food%20%26%20Beverage/Pizza.glb', poster: P + 'pizza.webp', thumb: P + 'pizza-thumb.webp' },
+    { name: 'Nike Snkr',        cat: 'Fashion',   type: 'Sneakers', key: 'nike-snkr',    theme: 'Aqua',      y1: 0.820,
+      src: 'Fashion%20%26%20Accessories/nike_snkr.glb', poster: 'ar-files/fashion-accessories/nike-snkr.webp', thumb: 'ar-files/fashion-accessories/nike-snkr-thumb.webp' },
+    { name: 'Luxury Watch',     cat: 'Jewelry',   type: 'Watch',    key: 'luxury-watch', theme: 'Sandstone', y1: 0.924,
+      src: 'Jewelry%20%26%20Watches/Luxury%20Watch.glb', poster: 'ar-files/jewelry-watches/luxury-watch.webp', thumb: 'ar-files/jewelry-watches/luxury-watch-thumb.webp' }
   ];
-  var START = 1;
+  var AUTO_MS = 5000;   // time on screen for each model
+  var START = 0;
   var N = M.length;
   var FLOOR = 0.95;
   var ORBIT = ['-32deg 76deg auto', '-32.001deg 76deg auto']; // alternated so a reset always registers
@@ -37,8 +42,9 @@
   var $ = function (s, r) { return (r || hero).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || hero).querySelectorAll(s)); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var poster = function (i) { return 'assets/img/posters/' + M[i].key + '.webp'; };
-  var thumbSrc = function (i) { return 'assets/img/posters/' + M[i].key + '-thumb.webp'; };
+  var poster = function (i) { return M[i].poster; };
+  var thumbSrc = function (i) { return M[i].thumb; };
+  var label = function (i) { return M[i].cat + ' · ' + M[i].type; };
 
   var giant = $('.giant'), shadowIn = $('.floor > i'), shoeWrap = $('.shoeWrap'), shoeFloat = $('.shoeFloat');
   var layers = $$('.shoe'), track = $('.track'), rail = $('.rail'), pill = $('.pill');
@@ -140,8 +146,6 @@
     var view = rail.clientWidth - parseFloat(getComputedStyle(rail).paddingLeft) * 2;
     var off = Math.max(0, Math.min(thumbCentre(i) - view / 2, track.scrollWidth - view));
     track.style.transform = 'translateX(' + (-off) + 'px)';
-    btnPrev.disabled = i === 0;
-    btnNext.disabled = i === N - 1;
     var x = thumbCentre(i) - pill.offsetWidth / 2;
     pill.getAnimations().forEach(function (a) { if (a.id === 'slide') a.cancel(); });
     if (instant || reduce) { pill.style.transform = 'translateX(' + x + 'px)'; return; }
@@ -205,7 +209,7 @@
     swapGiant(i);
     slideText(nameEl, M[i].name);
     slideText(numEl, pad(i + 1));
-    slideText(typeEl, M[i].type);
+    slideText(typeEl, label(i));
     document.title = M[i].name + ' — NextGenAR';
     placeSelector(i);
     setProgress(i);
@@ -233,54 +237,26 @@
     shadowIn.animate([{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }], { duration: 1100, easing: 'ease-in-out' });
   }
   function target() { return queued ? queued.i : cur; }
-  function step(d) { var t = Math.max(0, Math.min(N - 1, target() + d)); if (t !== target()) go(t, true); }
+  function step(d) { go((target() + d + N) % N, true); }
 
-  /* ---------- autoplay (still images only) ---------- */
+  /* ---------- autoplay: next model every 5 s, looping ----------
+     It keeps running after the visitor clicks; a manual change restarts the countdown,
+     and it waits while the pointer is on the model (someone turning it). */
+  var hoverModel = false;
   function startAuto() {
-    if (reduce || interacted || autoTimer) return;
+    if (reduce || !introDone) return;
+    clearInterval(autoTimer);
     autoTimer = setInterval(function () {
-      if (!heroVisible || document.hidden || busy) return;
+      if (!heroVisible || document.hidden || busy || hoverModel || !arPop.hidden) return;
       go((cur + 1) % N, false);
-    }, 4200);
+    }, AUTO_MS);
   }
   function userAct() {
-    if (!interacted) { interacted = true; clearInterval(autoTimer); autoTimer = null; ensure3D(); }
+    if (!interacted) { interacted = true; ensure3D(); }
+    startAuto();
   }
-
-  /* ---------- wheel / trackpad ---------- */
-  var hist = [], lastT = -1e9, lastA = 0, lastDir = 0, armed = true, lastStepT = -1e9, qDir = 0, qTimer = null;
-  function doStep(d) { lastStepT = performance.now(); step(d); }
-  function requestStep(d) {
-    var now = performance.now();
-    if (now - lastStepT >= 1200) { doStep(d); return; }
-    qDir = d;
-    if (!qTimer) qTimer = setTimeout(function () { qTimer = null; var dd = qDir; qDir = 0; if (dd) doStep(dd); }, 1200 - (now - lastStepT));
-  }
-  window.addEventListener('wheel', function (e) {
-    if (smallMQ.matches || window.scrollY > 2 || e.ctrlKey) return;
-    var k = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
-    var dy = e.deltaY * k, dx = e.deltaX * k;
-    var v = Math.abs(dy) >= Math.abs(dx) ? dy : dx, a = Math.abs(v);
-    if (!a) return;
-    var d = v > 0 ? 1 : -1, now = performance.now();
-    // At the last model going down (or the first going up), let the page scroll on —
-    // unless a step just happened, so the tail of that gesture doesn't scroll the page.
-    var atEdge = (d > 0 && target() === N - 1 && !qDir) || (d < 0 && target() === 0 && !qDir);
-    if (atEdge && now - lastStepT > 700 && Math.abs(dy) >= Math.abs(dx)) return;
-    e.preventDefault();
-    userAct();
-    // Gesture boundaries use the event's own time stamp, so a busy main thread (e.g. while a
-    // large model loads) doesn't split one gesture in two. A pause followed by an equal or
-    // smaller delta is still the same gesture's tail, not a new flick.
-    var ts = e.timeStamp || now, gap = ts - lastT;
-    if (d !== lastDir || (gap > 180 && !(gap <= 450 && a <= lastA))) { hist = []; armed = true; }
-    var prev = hist[hist.length - 1];
-    if (prev !== undefined && a < prev * 0.97) armed = true;
-    var last4 = hist.slice(-4), avg = last4.length ? last4.reduce(function (s, x) { return s + x; }, 0) / last4.length : 0;
-    if (armed && (!hist.length || a > avg * 1.35 + 2)) { requestStep(d); armed = false; }
-    else if (hist.length >= 2 && a >= avg * 0.98 && a >= 8 && now - lastStepT >= 1200) requestStep(d);
-    hist.push(a); lastT = ts; lastA = a; lastDir = d;
-  }, { passive: false });
+  shoeWrap.addEventListener('pointerenter', function () { hoverModel = true; });
+  shoeWrap.addEventListener('pointerleave', function () { hoverModel = false; startAuto(); });
 
   /* ---------- arrows, keys, swipe ---------- */
   btnPrev.addEventListener('click', function () { userAct(); step(-1); });
@@ -438,7 +414,7 @@
   prepLayer(layers[1], cur, false);
   numEl.textContent = pad(cur + 1);
   nameEl.textContent = M[cur].name;
-  typeEl.textContent = M[cur].type;
+  typeEl.textContent = label(cur);
   avatar.src = thumbSrc(cur);
   setProgress(cur);
   $('.acct .big').textContent = pad(N) + ' models';
