@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T18:34:40.407Z",
+  "updated": "2026-12-28T19:15:49.586Z",
   "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
@@ -71,7 +71,27 @@
     "jewelry-watches": {
       "name": "Jewelry & Watches",
       "folder": "Jewelry & Watches",
-      "models": []
+      "models": [
+        {
+          "key": "luxury-watch",
+          "name": "Luxury Watch",
+          "type": "Jewelry & Watches",
+          "description": "",
+          "file": "Jewelry & Watches/Luxury Watch.glb",
+          "hash": "65d01986130edc111db657d3ae95ad70c4208504",
+          "size": null,
+          "scale": 1,
+          "dims": [
+            0.048,
+            0.075,
+            0.078
+          ],
+          "arGlb": "Jewelry & Watches/Luxury Watch.glb",
+          "poster": "ar-files/jewelry-watches/luxury-watch.webp",
+          "thumb": "ar-files/jewelry-watches/luxury-watch-thumb.webp",
+          "usdz": "ar-files/jewelry-watches/luxury-watch.usdz"
+        }
+      ]
     },
     "furniture-decor": {
       "name": "Furniture & Decor",
