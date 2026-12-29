@@ -301,3 +301,6 @@
 
 /* still image while the 3D library is not running (slow network, old phone browser) */
 .shoe model-viewer:not(:defined) { display: block; background: var(--still) center / contain no-repeat; }
+
+/* the hidden layer (used for the cross-fade) must not catch touches, or phones cannot turn the model */
+.shoe:not(.on) { visibility: hidden; }
