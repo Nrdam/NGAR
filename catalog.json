@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:58:08.015Z",
+  "updated": "2026-12-29T19:31:31.431Z",
   "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
@@ -93,23 +93,24 @@
         },
         {
           "key": "ring-diamonds",
-          "name": "Ring Diamonds",
-          "type": "Jewelry & Watches",
-          "description": "",
+          "name": "Diamond Ring",
+          "type": "Rings",
+          "description": "Thin band set with diamonds.",
           "file": "Jewelry & Watches/ring-_diamonds.glb",
           "hash": "c215f67addca6b3fa8dc6de6d30dfcfa70b97d1d",
-          "size": null,
+          "size": {
+            "max": 0.025
+          },
+          "scale": 0.0000513664,
+          "dims": [
+            0.024,
+            0.025,
+            0.019
+          ],
+          "arGlb": "ar-files/jewelry-watches/ring-diamonds.glb",
           "poster": "ar-files/jewelry-watches/ring-diamonds.webp",
           "thumb": "ar-files/jewelry-watches/ring-diamonds-thumb.webp",
-          "usdz": "ar-files/jewelry-watches/ring-diamonds.usdz",
-          "arGlb": "Jewelry & Watches/ring-_diamonds.glb",
-          "dims": [
-            462.005,
-            486.7,
-            366.676
-          ],
-          "scale": 1,
-          "warning": "In AR this model will be 486.70 m on its longest side. If that is wrong, add a \"size\" to its .json file."
+          "usdz": "ar-files/jewelry-watches/ring-diamonds.usdz"
         }
       ]
     },
@@ -228,17 +229,19 @@
           "description": "",
           "file": "Fashion & Accessories/portadocumentos_jacquard.glb",
           "hash": "810aa0ab987ea8bfcf57a20a5efd423a3946338c",
-          "size": null,
+          "size": {
+            "width": 0.32
+          },
+          "scale": 0.200095,
+          "dims": [
+            0.32,
+            0.271,
+            0.114
+          ],
+          "arGlb": "ar-files/fashion-accessories/portadocumentos-jacquard.glb",
           "poster": "ar-files/fashion-accessories/portadocumentos-jacquard.webp",
           "thumb": "ar-files/fashion-accessories/portadocumentos-jacquard-thumb.webp",
-          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz",
-          "arGlb": "Fashion & Accessories/portadocumentos_jacquard.glb",
-          "dims": [
-            1.599,
-            1.356,
-            0.569
-          ],
-          "scale": 1
+          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz"
         }
       ]
     },
