@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T16:49:43.219Z",
+  "updated": "2026-12-30T16:57:00.705Z",
   "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
@@ -94,6 +94,25 @@
         {
           "key": "ngar-luxury-watch",
           "name": "NGAR Luxury Watch",
+          "type": "Jewelry & Watches",
+          "description": "",
+          "file": "Jewelry & Watches/NGAR_Luxury_Watch.glb",
+          "hash": "3de19c714afd03a62d52510eca377878aec3bfc7",
+          "size": null,
+          "scale": 1,
+          "dims": [
+            0.045,
+            0.072,
+            0.062
+          ],
+          "arGlb": "Jewelry & Watches/NGAR_Luxury_Watch.glb",
+          "poster": "ar-files/jewelry-watches/ngar-luxury-watch.webp",
+          "thumb": "ar-files/jewelry-watches/ngar-luxury-watch-thumb.webp",
+          "usdz": "ar-files/jewelry-watches/ngar-luxury-watch.usdz"
+        },
+        {
+          "key": "jewelry-watches-ngar-luxury-watch",
+          "name": "NGAR Luxury Watch",
           "type": "Watches",
           "description": "40 mm steel automatic watch with fluted bezel, honeycomb dial and exhibition caseback.",
           "file": "Jewelry & Watches/ngar-luxury-watch.glb",
@@ -101,16 +120,16 @@
           "size": {
             "max": 0.072
           },
-          "scale": 0.997787,
+          "poster": "ar-files/jewelry-watches/ngar-luxury-watch.webp",
+          "thumb": "ar-files/jewelry-watches/ngar-luxury-watch-thumb.webp",
+          "usdz": "ar-files/jewelry-watches/ngar-luxury-watch.usdz",
+          "arGlb": "ar-files/jewelry-watches/ngar-luxury-watch.glb",
           "dims": [
             0.045,
             0.072,
             0.062
           ],
-          "arGlb": "ar-files/jewelry-watches/ngar-luxury-watch.glb",
-          "poster": "ar-files/jewelry-watches/ngar-luxury-watch.webp",
-          "thumb": "ar-files/jewelry-watches/ngar-luxury-watch-thumb.webp",
-          "usdz": "ar-files/jewelry-watches/ngar-luxury-watch.usdz"
+          "scale": 0.997787
         },
         {
           "key": "ring-diamonds",
