@@ -21,6 +21,8 @@
       src: W + 'pizza.glb', poster: P + 'pizza.webp', thumb: P + 'pizza-thumb.webp' },
     { name: 'Nike Snkr',        cat: 'Fashion',   type: 'Sneakers', key: 'nike-snkr',    theme: 'Aqua',      y1: 0.820,
       src: W + 'nike-snkr.glb', poster: 'ar-files/fashion-accessories/nike-snkr.webp', thumb: 'ar-files/fashion-accessories/nike-snkr-thumb.webp' },
+    { name: 'Portadocumentos Jacquard', cat: 'Fashion', type: 'Bags',     key: 'portadocumentos-jacquard', theme: 'Lavender', y1: 0.878,
+      src: W + 'portadocumentos-jacquard.glb', poster: P + 'portadocumentos-jacquard.webp', thumb: P + 'portadocumentos-jacquard-thumb.webp' },
     { name: 'Luxury Watch',     cat: 'Jewelry',   type: 'Watch',    key: 'luxury-watch', theme: 'Sandstone', y1: 0.924,
       src: W + 'luxury-watch.glb', poster: 'ar-files/jewelry-watches/luxury-watch.webp', thumb: 'ar-files/jewelry-watches/luxury-watch-thumb.webp' }
   ];
@@ -166,7 +168,7 @@
     var mv = L.querySelector('model-viewer');
     mv.removeAttribute('src');
     mv.setAttribute('poster', poster(i));
-    mv.style.setProperty('--still', 'url("' + poster(i) + '")');
+    mv.style.setProperty('--still', 'url("' + new URL(poster(i), location.href).href + '")');
     mv.setAttribute('alt', M[i].name + ' — 3D model');
     mv.style.setProperty('--dy', ((FLOOR - M[i].y1) * 100).toFixed(2) + '%');
     orbitFlip ^= 1;
