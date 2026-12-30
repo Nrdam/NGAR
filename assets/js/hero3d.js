@@ -23,8 +23,8 @@
       src: W + 'nike-snkr.glb', poster: 'ar-files/fashion-accessories/nike-snkr.webp', thumb: 'ar-files/fashion-accessories/nike-snkr-thumb.webp' },
     { name: 'Portadocumentos Jacquard', cat: 'Fashion', type: 'Bags',     key: 'portadocumentos-jacquard', theme: 'Lavender', y1: 0.878,
       src: W + 'portadocumentos-jacquard.glb', poster: P + 'portadocumentos-jacquard.webp', thumb: P + 'portadocumentos-jacquard-thumb.webp' },
-    { name: 'Luxury Watch',     cat: 'Jewelry',   type: 'Watch',    key: 'luxury-watch', theme: 'Sandstone', y1: 0.924,
-      src: W + 'luxury-watch.glb', poster: 'ar-files/jewelry-watches/luxury-watch.webp', thumb: 'ar-files/jewelry-watches/luxury-watch-thumb.webp' }
+    { name: 'NGAR Luxury Watch', cat: 'Jewelry',  type: 'Watch',    key: 'ngar-luxury-watch', theme: 'Sandstone', y1: 0.972,
+      src: W + 'ngar-luxury-watch.glb', poster: 'ar-files/jewelry-watches/ngar-luxury-watch.webp', thumb: 'ar-files/jewelry-watches/ngar-luxury-watch-thumb.webp' }
   ];
   var AUTO_MS = 5000;    // time each model stays on screen once its 3D version is shown
   var LOAD_MAX = 25000;  // longest wait for a 3D file before moving on with the still image
