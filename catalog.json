@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T19:31:31.431Z",
+  "updated": "2026-12-30T10:59:09.451Z",
   "base": "https://ngar.vercel.app/",
   "categories": {
     "food-beverage": {
@@ -101,16 +101,16 @@
           "size": {
             "max": 0.025
           },
-          "scale": 0.0000513664,
+          "poster": "ar-files/jewelry-watches/ring-diamonds.webp",
+          "thumb": "ar-files/jewelry-watches/ring-diamonds-thumb.webp",
+          "usdz": "ar-files/jewelry-watches/ring-diamonds.usdz",
+          "arGlb": "ar-files/jewelry-watches/ring-diamonds.glb",
           "dims": [
             0.024,
             0.025,
             0.019
           ],
-          "arGlb": "ar-files/jewelry-watches/ring-diamonds.glb",
-          "poster": "ar-files/jewelry-watches/ring-diamonds.webp",
-          "thumb": "ar-files/jewelry-watches/ring-diamonds-thumb.webp",
-          "usdz": "ar-files/jewelry-watches/ring-diamonds.usdz"
+          "scale": 0.0000513664
         }
       ]
     },
@@ -232,16 +232,16 @@
           "size": {
             "width": 0.32
           },
-          "scale": 0.200095,
+          "poster": "ar-files/fashion-accessories/portadocumentos-jacquard.webp",
+          "thumb": "ar-files/fashion-accessories/portadocumentos-jacquard-thumb.webp",
+          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz",
+          "arGlb": "ar-files/fashion-accessories/portadocumentos-jacquard.glb",
           "dims": [
             0.32,
             0.271,
             0.114
           ],
-          "arGlb": "ar-files/fashion-accessories/portadocumentos-jacquard.glb",
-          "poster": "ar-files/fashion-accessories/portadocumentos-jacquard.webp",
-          "thumb": "ar-files/fashion-accessories/portadocumentos-jacquard-thumb.webp",
-          "usdz": "ar-files/fashion-accessories/portadocumentos-jacquard.usdz"
+          "scale": 0.200095
         }
       ]
     },
